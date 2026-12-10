@@ -1,0 +1,3266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GHS BADWAN — Roll No Slip Generator (Professional Edition)</title>
+  <style>
+    /* =========================================================================
+       1. BASE RESET & SYSTEM TYPOGRAPHY (ZERO EXTERNAL DEPENDENCIES)
+       ========================================================================= */
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      background-color: #eef2f6;
+      color: #000000;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* =========================================================================
+       2. CONTROL PANEL (SCREEN ONLY - HIDDEN ON PRINT)
+       ========================================================================= */
+    .control-panel {
+      background-color: #ffffff;
+      border-bottom: 2px solid #cbd5e1;
+      padding: 14px 16px;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.08);
+      position: relative;
+      z-index: 20;
+    }
+
+    .panel-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+    }
+
+    .panel-top-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid #e2e8f0;
+    }
+
+    .brand-title-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .brand-badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .brand-badge {
+      background-color: #1b2533;
+      color: #ffffff;
+      font-size: 11px;
+      font-weight: bold;
+      padding: 3px 8px;
+      border-radius: 4px;
+      letter-spacing: 0.5px;
+    }
+
+    .app-heading {
+      margin: 0;
+      font-size: 16px;
+      font-weight: bold;
+      color: #0f172a;
+    }
+
+    .app-subheading {
+      margin: 0;
+      font-size: 12px;
+      color: #475569;
+    }
+
+    .top-action-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 12px;
+      font-weight: bold;
+      padding: 8px 13px;
+      border-radius: 6px;
+      border: 1px solid #cbd5e1;
+      background-color: #ffffff;
+      color: #0f172a;
+      cursor: pointer;
+      text-decoration: none;
+      user-select: none;
+      line-height: 1.2;
+      min-height: 34px;
+    }
+
+    .btn:hover {
+      background-color: #f8fafc;
+      border-color: #94a3b8;
+    }
+
+    .btn:active {
+      transform: translateY(1px);
+    }
+
+    .btn-primary {
+      background-color: #1d4ed8;
+      border-color: #1d4ed8;
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background-color: #1e40af;
+      border-color: #1e40af;
+    }
+
+    .btn-success {
+      background-color: #047857;
+      border-color: #047857;
+      color: #ffffff;
+    }
+
+    .btn-success:hover {
+      background-color: #065f46;
+      border-color: #065f46;
+    }
+
+    .btn-dark {
+      background-color: #1b2533;
+      border-color: #1b2533;
+      color: #ffffff;
+    }
+
+    .btn-dark:hover {
+      background-color: #0f172a;
+      border-color: #0f172a;
+    }
+
+    .btn-info {
+      background-color: #eff6ff;
+      border-color: #93c5fd;
+      color: #1e3a8a;
+    }
+
+    .btn-info:hover {
+      background-color: #dbeafe;
+    }
+
+    .btn-danger {
+      background-color: #fef2f2;
+      border-color: #fca5a5;
+      color: #991b1b;
+    }
+
+    .btn-danger:hover {
+      background-color: #fee2e2;
+    }
+
+    .btn-sm {
+      padding: 5px 9px;
+      font-size: 11px;
+      min-height: 28px;
+    }
+
+    .status-strip {
+      margin-top: 8px;
+      padding: 7px 12px;
+      border-radius: 6px;
+      background-color: #f8fafc;
+      border: 1px solid #cbd5e1;
+      font-size: 12px;
+      color: #1e293b;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .status-strip.is-warning {
+      background-color: #fffbeb;
+      border-color: #f59e0b;
+      color: #78350f;
+    }
+
+    .urdu-line {
+      direction: rtl;
+      text-align: right;
+      font-size: 13px;
+      line-height: 1.85;
+      color: #0f172a;
+      background-color: #f8fafc;
+      padding: 6px 8px;
+      border-radius: 4px;
+      border-right: 3px solid #1d4ed8;
+    }
+
+    .controls-sections {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .section-card {
+      background-color: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 10px 12px;
+    }
+
+    .section-card-title {
+      margin: 0;
+      font-size: 12px;
+      font-weight: bold;
+      color: #0f172a;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .collapsible-body {
+      margin-top: 9px;
+      padding-top: 9px;
+      border-top: 1px solid #e2e8f0;
+    }
+
+    .collapsible-body.is-collapsed {
+      display: none;
+    }
+
+    .inline-form-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      gap: 10px;
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .field-group label {
+      font-size: 11px;
+      font-weight: bold;
+      color: #334155;
+    }
+
+    .text-input, .select-input {
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 12.5px;
+      font-weight: bold;
+      color: #0f172a;
+      background-color: #ffffff;
+      border: 1px solid #94a3b8;
+      border-radius: 5px;
+      padding: 5px 8px;
+      height: 34px;
+    }
+
+    .text-input:focus, .select-input:focus, .bulk-textarea:focus, .photo-card-name-input:focus {
+      outline: 2px solid #2563eb;
+      border-color: #2563eb;
+    }
+
+    .checkbox-inline {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 11.5px;
+      font-weight: bold;
+      color: #1e293b;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .counter-pill {
+      display: inline-block;
+      background-color: #e2e8f0;
+      color: #0f172a;
+      font-size: 11px;
+      font-weight: bold;
+      padding: 3px 8px;
+      border-radius: 999px;
+    }
+
+    .counter-pill.is-active {
+      background-color: #dcfce7;
+      color: #14532d;
+      border: 1px solid #86efac;
+    }
+
+    .toggles-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(215px, 1fr));
+      gap: 7px;
+      margin-bottom: 12px;
+    }
+
+    .toggle-pill-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background-color: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      padding: 6px 9px;
+      font-size: 11.5px;
+      font-weight: bold;
+      color: #0f172a;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .toggle-pill-card:hover {
+      border-color: #60a5fa;
+      background-color: #eff6ff;
+    }
+
+    .toggle-pill-card input[type="checkbox"] {
+      width: 16px;
+      height: 16px;
+      accent-color: #1d4ed8;
+      cursor: pointer;
+    }
+
+    .settings-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 9px;
+      background-color: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      padding: 10px;
+    }
+
+    .settings-grid .text-input {
+      width: 100%;
+      font-weight: normal;
+    }
+
+    .ds-editor-wrap {
+      overflow-x: auto;
+      background-color: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      padding: 8px;
+    }
+
+    .ds-editor-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 11.5px;
+    }
+
+    .ds-editor-table th {
+      background-color: #1b2533;
+      color: #ffffff;
+      padding: 6px 5px;
+      text-align: left;
+      border: 1px solid #334155;
+    }
+
+    .ds-editor-table td {
+      padding: 4px;
+      border: 1px solid #cbd5e1;
+    }
+
+    .ds-cell-input {
+      width: 100%;
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 11.5px;
+      padding: 4px 6px;
+      border: 1px solid #cbd5e1;
+      border-radius: 4px;
+    }
+
+    /* Photo-to-Name Cards + Bulk / Excel + Modal */
+    .names-workspace-grid {
+      display: grid;
+      grid-template-columns: 1.55fr 1fr;
+      gap: 12px;
+      align-items: start;
+    }
+
+    @media screen and (max-width: 900px) {
+      .names-workspace-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .sub-panel-box {
+      background-color: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 7px;
+      padding: 9px 10px;
+    }
+
+    .sub-panel-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin-bottom: 8px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid #e2e8f0;
+    }
+
+    .sub-panel-title {
+      font-size: 12px;
+      font-weight: bold;
+      color: #0f172a;
+    }
+
+    .urdu-badge-inline {
+      direction: rtl;
+      font-size: 12px;
+      font-weight: bold;
+      color: #1d4ed8;
+      background-color: #eff6ff;
+      border: 1px solid #bfdbfe;
+      border-radius: 4px;
+      padding: 1px 7px;
+    }
+
+    .photo-name-cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(245px, 1fr));
+      gap: 8px;
+      max-height: 335px;
+      overflow-y: auto;
+      padding-right: 3px;
+    }
+
+    .photo-name-card {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      background-color: #f8fafc;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 7px;
+      padding: 6px 8px;
+    }
+
+    .photo-name-card:focus-within {
+      border-color: #2563eb;
+      background-color: #eff6ff;
+    }
+
+    .photo-name-card.has-photo {
+      border-color: #86efac;
+      background-color: #ffffff;
+    }
+
+    .card-thumb-box {
+      width: 64px;
+      height: 76px;
+      border: 1.5px solid #334155;
+      border-radius: 5px;
+      background-color: #f1f5f9;
+      flex-shrink: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      cursor: pointer;
+      text-align: center;
+      padding: 2px;
+    }
+
+    .card-thumb-box:hover {
+      border-color: #2563eb;
+      background-color: #e2e8f0;
+    }
+
+    .card-thumb-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .card-thumb-empty-label {
+      font-size: 9.5px;
+      font-weight: bold;
+      color: #475569;
+      line-height: 1.2;
+    }
+
+    .card-thumb-add-tag {
+      margin-top: 3px;
+      font-size: 9px;
+      font-weight: bold;
+      color: #1d4ed8;
+      background-color: #dbeafe;
+      padding: 1px 5px;
+      border-radius: 3px;
+    }
+
+    .card-meta-col {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .card-badge-line {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px;
+    }
+
+    .card-slip-badge {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: bold;
+      color: #0f172a;
+      background-color: #e2e8f0;
+      padding: 2px 6px;
+      border-radius: 4px;
+    }
+
+    .card-photo-status {
+      font-size: 10px;
+      font-weight: bold;
+      color: #047857;
+    }
+
+    .photo-card-name-input {
+      width: 100%;
+      height: 30px;
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 12.5px;
+      font-weight: bold;
+      color: #0f172a;
+      background-color: #ffffff;
+      border: 1.5px solid #94a3b8;
+      border-radius: 5px;
+      padding: 3px 7px;
+    }
+
+    .photo-card-father-input {
+      width: 100%;
+      height: 25px;
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 11px;
+      color: #334155;
+      background-color: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 4px;
+      padding: 2px 6px;
+    }
+
+    .bulk-textarea {
+      width: 100%;
+      min-height: 165px;
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 12px;
+      line-height: 1.45;
+      color: #0f172a;
+      background-color: #ffffff;
+      border: 1px solid #94a3b8;
+      border-radius: 5px;
+      padding: 7px 9px;
+      resize: vertical;
+    }
+
+    .tool-footer-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin-top: 7px;
+    }
+
+    .mode-tabs-bar {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+
+    .tab-btn {
+      flex: 1;
+      padding: 6px 8px;
+      font-size: 11.5px;
+      font-weight: bold;
+      border: 1px solid #cbd5e1;
+      border-radius: 5px;
+      background-color: #f1f5f9;
+      color: #334155;
+      cursor: pointer;
+    }
+
+    .tab-btn.is-active {
+      background-color: #1b2533;
+      border-color: #1b2533;
+      color: #ffffff;
+    }
+
+    .visually-hidden-input {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    .preview-modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background-color: rgba(15, 23, 42, 0.78);
+      z-index: 9999;
+      padding: 16px;
+      overflow-y: auto;
+    }
+
+    .preview-modal-backdrop.is-open {
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+    }
+
+    .preview-modal-card {
+      background-color: #ffffff;
+      border-radius: 10px;
+      max-width: 560px;
+      width: 100%;
+      padding: 18px 20px;
+      margin-top: 30px;
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.35);
+      border: 1px solid #cbd5e1;
+    }
+
+    /* =========================================================================
+       4. A4 SHEET & EXACT GHS BADWAN SLIP LAYOUT (LOGO TOP-LEFT + QR TOP-RIGHT)
+       ========================================================================= */
+    .slips-viewport {
+      max-width: 1180px;
+      margin: 16px auto 40px auto;
+      padding: 0 10px;
+      overflow-x: auto;
+    }
+
+    .a4-page {
+      width: 210mm;
+      height: 297mm;
+      min-height: 297mm;
+      max-height: 297mm;
+      background-color: #ffffff;
+      margin: 0 auto 18px auto;
+      padding: 5.5mm 10mm;
+      border: 1px solid #cbd5e1;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.12);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .a4-page.mode-one-slip {
+      justify-content: flex-start;
+      padding: 14mm 12mm;
+    }
+
+    .slip-box {
+      width: 100%;
+      background-color: #ffffff;
+      color: #000000;
+      position: relative;
+    }
+
+    .slip-box.has-border {
+      border: 1.5px solid #000000;
+      padding: 2.5mm 4mm;
+    }
+
+    .slip-watermark {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.06;
+      font-size: 38px;
+      font-weight: bold;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      transform: rotate(-22deg);
+      color: #000000;
+      user-select: none;
+    }
+
+    .slip-content-layer {
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Header: Left Logo (above Name), Centered 3-line Title, Right QR Code */
+    .slip-header-wrap {
+      position: relative;
+      min-height: 48px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 3px;
+      padding: 0 58px;
+    }
+
+    .slip-logo-box {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 50px;
+      height: 50px;
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      overflow: hidden;
+    }
+
+    .slip-logo-box img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+
+    .slip-logo-box.is-bw img {
+      -webkit-filter: grayscale(100%) contrast(130%);
+      filter: grayscale(100%) contrast(130%);
+    }
+
+    .slip-qr-box {
+      position: absolute;
+      right: 0;
+      top: 0;
+      width: 48px;
+      height: 48px;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      background-color: #ffffff;
+    }
+
+    .slip-qr-box svg {
+      width: 48px;
+      height: 48px;
+      display: block;
+    }
+
+    .slip-title-block {
+      text-align: center;
+    }
+
+    .slip-school {
+      font-size: 16px;
+      font-weight: bold;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      color: #000000;
+      line-height: 1.18;
+    }
+
+    .slip-doc-type {
+      font-size: 13px;
+      font-weight: bold;
+      text-transform: uppercase;
+      color: #000000;
+      line-height: 1.2;
+      margin-top: 1px;
+    }
+
+    .slip-exam-title {
+      font-size: 12.5px;
+      font-weight: bold;
+      text-transform: uppercase;
+      color: #000000;
+      line-height: 1.2;
+      margin-top: 1px;
+    }
+
+    /* Student Details (Left) & Roll No / Photo / OMR Matrix (Right) */
+    .slip-top-section {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      margin-top: 2px;
+    }
+
+    .student-info-col {
+      flex: 1;
+      padding-top: 8px;
+    }
+
+    .info-line {
+      display: flex;
+      align-items: center;
+      font-size: 12px;
+      line-height: 1.42;
+      color: #000000;
+      margin-bottom: 1.5px;
+    }
+
+    .info-label {
+      width: 102px;
+      font-weight: normal;
+      color: #000000;
+      flex-shrink: 0;
+    }
+
+    .inline-edit-field {
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 12px;
+      font-weight: bold;
+      color: #000000;
+      background: transparent;
+      border: 1px solid transparent;
+      border-radius: 3px;
+      padding: 1px 4px;
+      width: 100%;
+      max-width: 245px;
+    }
+
+    .inline-edit-field:hover {
+      border-color: #94a3b8;
+      background-color: #f8fafc;
+    }
+
+    .inline-edit-field:focus {
+      outline: none;
+      border-color: #2563eb;
+      background-color: #ffffff;
+    }
+
+    .barcode-box {
+      margin-top: 4px;
+      display: inline-flex;
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
+    .omr-photo-col {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      flex-shrink: 0;
+    }
+
+    .roll-top-row {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      margin-bottom: 4px;
+    }
+
+    .roll-text-label {
+      font-size: 12px;
+      font-weight: bold;
+      color: #000000;
+      margin-right: 6px;
+    }
+
+    .roll-rect-input {
+      width: 88px;
+      height: 22px;
+      border: 1.5px solid #000000;
+      background-color: #ffffff;
+      color: #000000;
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 12.5px;
+      font-weight: bold;
+      text-align: center;
+      letter-spacing: 0.6px;
+      padding: 0 4px;
+      margin-right: 9px;
+    }
+
+    .roll-rect-input:hover {
+      background-color: #f8fafc;
+    }
+
+    .roll-rect-input:focus {
+      outline: 2px solid #2563eb;
+      outline-offset: -1px;
+    }
+
+    .six-digit-boxes {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      width: 111px;
+      height: 22px;
+      border: 1.5px solid #000000;
+      background-color: #ffffff;
+    }
+
+    .digit-cell-box {
+      width: 100%;
+      height: 100%;
+      border-left: 1.5px solid #000000;
+      background-color: #ffffff;
+      color: #000000;
+      font-size: 12px;
+      font-weight: bold;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      user-select: none;
+    }
+
+    .digit-cell-box:first-child {
+      border-left: none;
+    }
+
+    .photo-and-bubbles-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+    }
+
+    .photo-frame {
+      width: 88px;
+      height: 105px;
+      border: 1.2px solid #000000;
+      background-color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+      cursor: pointer;
+    }
+
+    .photo-frame:hover {
+      background-color: #f8fafc;
+    }
+
+    .photo-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .photo-frame.is-bw img {
+      -webkit-filter: grayscale(100%) contrast(115%);
+      filter: grayscale(100%) contrast(115%);
+    }
+
+    .photo-placeholder-text {
+      font-size: 10.5px;
+      font-weight: bold;
+      letter-spacing: 0.5px;
+      color: #475569;
+      text-transform: uppercase;
+      pointer-events: none;
+    }
+
+    .remove-photo-btn {
+      position: absolute;
+      top: 3px;
+      right: 3px;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      border: none;
+      background-color: rgba(15, 23, 42, 0.85);
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: bold;
+      line-height: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      padding: 0;
+      z-index: 5;
+    }
+
+    .remove-photo-btn:hover {
+      background-color: #dc2626;
+    }
+
+    .omr-matrix-box {
+      width: 111px;
+      border: 1.2px solid #000000;
+      background-color: #ffffff;
+      padding: 2.5px 1.5px;
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+    }
+
+    .omr-row {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      width: 100%;
+      align-items: center;
+      justify-items: center;
+    }
+
+    .omr-circle {
+      width: 13px;
+      height: 13px;
+      border-radius: 50%;
+      border: 1px solid #000000;
+      background-color: #ffffff;
+      color: #000000;
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 7.5px;
+      font-weight: bold;
+      line-height: 1;
+      padding: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .omr-circle:hover {
+      border-color: #2563eb;
+    }
+
+    .omr-circle.is-filled {
+      background: #090d16 !important;
+      background-color: #090d16 !important;
+      border-color: #090d16 !important;
+      color: transparent !important;
+      font-size: 0 !important;
+      line-height: 0 !important;
+      overflow: hidden !important;
+      -webkit-print-color-adjust: exact !important;
+      print-color-adjust: exact !important;
+    }
+
+    .omr-circle.is-filled span {
+      visibility: hidden !important;
+      opacity: 0 !important;
+      font-size: 0 !important;
+      display: none !important;
+    }
+
+    /* Compact Theory Table (Guarantees BOTH top & bottom slips fit A4 with instructions) */
+    .theory-section {
+      margin-top: 3px;
+    }
+
+    .theory-heading {
+      font-size: 12px;
+      font-weight: bold;
+      color: #000000;
+      margin: 0 0 2px 0;
+      line-height: 1.2;
+    }
+
+    .theory-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 10.3px;
+      line-height: 1.15;
+      color: #000000;
+    }
+
+    .theory-table thead th {
+      background-color: #1b2533 !important;
+      color: #ffffff !important;
+      font-weight: bold;
+      border: 1px solid #000000;
+      padding: 2.5px 4px;
+      text-align: center;
+      -webkit-print-color-adjust: exact !important;
+      print-color-adjust: exact !important;
+    }
+
+    .theory-table.is-bw-header thead th {
+      background-color: #ffffff !important;
+      color: #000000 !important;
+      border: 1.3px solid #000000 !important;
+    }
+
+    .theory-table tbody td {
+      border: 1px solid #000000;
+      padding: 1.8px 4px;
+      background-color: #ffffff;
+      color: #000000;
+      text-align: center;
+    }
+
+    .theory-table tbody td.left-cell {
+      text-align: left;
+      padding-left: 7px;
+    }
+
+    /* Instructions, Issue Date & Principal Signature */
+    .slip-instructions-box {
+      margin-top: 3px;
+      font-size: 8.8px;
+      line-height: 1.22;
+      color: #000000;
+      border-top: 1px solid #cbd5e1;
+      padding-top: 2px;
+    }
+
+    .slip-signatures-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-top: 5px;
+      padding: 0 6px;
+    }
+
+    .slip-issue-date-block {
+      font-size: 9.5px;
+      color: #000000;
+      line-height: 1.2;
+    }
+
+    .slip-issue-date-block strong {
+      font-weight: bold;
+    }
+
+    .sign-block {
+      text-align: center;
+      min-width: 140px;
+      margin-left: auto;
+    }
+
+    .sign-img-wrap {
+      height: 18px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      margin-bottom: 1px;
+    }
+
+    .sign-img-wrap img {
+      max-height: 18px;
+      max-width: 115px;
+      object-fit: contain;
+    }
+
+    .sign-line {
+      border-top: 1px solid #000000;
+      font-size: 9.5px;
+      font-weight: bold;
+      padding-top: 1.5px;
+    }
+
+    .cut-divider {
+      border-top: 1.2px dashed #475569;
+      margin: 2.5mm 0;
+      height: 0;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .cut-divider-label {
+      position: relative;
+      top: -8px;
+      background-color: #ffffff;
+      color: #475569;
+      font-size: 8.5px;
+      font-weight: bold;
+      letter-spacing: 0.6px;
+      padding: 0 8px;
+    }
+
+    @media screen and (max-width: 820px) {
+      .a4-page {
+        transform: scale(0.72);
+        transform-origin: top left;
+        margin-bottom: -78mm;
+      }
+    }
+
+    @media screen and (max-width: 540px) {
+      .a4-page {
+        transform: scale(0.45);
+        transform-origin: top left;
+        margin-bottom: -158mm;
+      }
+    }
+
+    @media print {
+      @page {
+        size: A4 portrait;
+        margin: 0;
+      }
+
+      html, body {
+        width: 210mm;
+        background-color: #ffffff !important;
+        color: #000000 !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        overflow: visible !important;
+      }
+
+      .no-print,
+      .control-panel,
+      .remove-photo-btn,
+      .preview-modal-backdrop {
+        display: none !important;
+      }
+
+      .slips-viewport {
+        max-width: none !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        overflow: visible !important;
+      }
+
+      .a4-page {
+        width: 210mm !important;
+        height: 297mm !important;
+        min-height: 297mm !important;
+        max-height: 297mm !important;
+        margin: 0 !important;
+        padding: 5mm 10mm !important;
+        border: none !important;
+        box-shadow: none !important;
+        transform: none !important;
+        page-break-after: always;
+        break-after: page;
+        overflow: hidden;
+      }
+
+      .a4-page.mode-one-slip {
+        padding: 14mm 12mm !important;
+      }
+
+      .a4-page:last-child {
+        page-break-after: auto;
+        break-after: auto;
+      }
+
+      .cut-divider {
+        border-top: 1.2px dashed #000000 !important;
+        margin: 2mm 0 !important;
+      }
+
+      .cut-divider-label {
+        color: #000000 !important;
+      }
+
+      .slip-logo-box.is-bw img {
+        -webkit-filter: grayscale(100%) contrast(130%) !important;
+        filter: grayscale(100%) contrast(130%) !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+
+      .photo-frame.is-bw img {
+        -webkit-filter: grayscale(100%) contrast(115%) !important;
+        filter: grayscale(100%) contrast(115%) !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+
+      .omr-circle.is-filled {
+        background: #000000 !important;
+        background-color: #000000 !important;
+        border-color: #000000 !important;
+        color: transparent !important;
+        font-size: 0 !important;
+        line-height: 0 !important;
+        overflow: hidden !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+
+      .omr-circle.is-filled span {
+        visibility: hidden !important;
+        display: none !important;
+      }
+
+      .theory-table thead th {
+        background-color: #1b2533 !important;
+        color: #ffffff !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+
+      .theory-table.is-bw-header thead th {
+        background-color: #ffffff !important;
+        color: #000000 !important;
+        border: 1.3px solid #000000 !important;
+      }
+
+      .inline-edit-field,
+      .roll-rect-input {
+        border: none !important;
+        background: transparent !important;
+        padding: 0 !important;
+      }
+
+      .roll-rect-input {
+        border: 1.5px solid #000000 !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="control-panel no-print">
+    <div class="panel-inner">
+      <!-- Top Row: GHS BADWAN Heading & Main Action Buttons -->
+      <div class="panel-top-row">
+        <div class="brand-title-wrap">
+          <div class="brand-badge-row">
+            <span class="brand-badge" id="brandTopBadge">GHS BADWAN</span>
+            <h1 class="app-heading" id="panelMainHeading">GHS BADWAN — Roll No Slip Generator</h1>
+          </div>
+          <p class="app-subheading">
+            2 Slips or 1 Slip per A4 Page • Logo Left (B&amp;W Print Option) + QR Code Top-Right • All Options ON/OFF &amp; Editable
+          </p>
+        </div>
+
+        <div class="top-action-buttons">
+          <button type="button" class="btn btn-primary" onclick="handlePrintClick()">Print / Save as PDF</button>
+          <button type="button" class="btn btn-dark" onclick="handleDownloadHtml()">Download HTML File</button>
+          <button type="button" class="btn btn-danger" onclick="resetAllSavedData()">Reset Saved</button>
+        </div>
+      </div>
+
+      <!-- Status Strip -->
+      <div id="statusStrip" class="status-strip">
+        <span id="statusMessage">Ready.</span>
+        <span id="summaryStats"><strong>Showing Slips:</strong> 0 | <strong>A4 Pages:</strong> 0</span>
+      </div>
+
+      <div class="controls-sections">
+        <!-- SECTION 1: Range, 1/2 Slip Mode, Print Filter & Bulk Photos -->
+        <div class="section-card">
+          <div class="section-card-title">
+            <span>1. Roll Number Range, Page Mode (2 or 1 Slip/A4) &amp; Bulk Photo Upload</span>
+            <span id="photosCounterPill" class="counter-pill">0 photos attached</span>
+          </div>
+
+          <div class="collapsible-body">
+            <div class="inline-form-row">
+              <div class="field-group">
+                <label for="inputStartRoll">Start Roll No</label>
+                <input type="text" id="inputStartRoll" class="text-input" value="205501" maxlength="6" style="width: 92px;" />
+              </div>
+              <div class="field-group">
+                <label for="inputTotalSlips">Total Slips</label>
+                <input type="number" id="inputTotalSlips" class="text-input" value="20" min="1" max="200" style="width: 82px;" />
+              </div>
+              <div class="field-group">
+                <label for="inputDefaultClass">Default Class</label>
+                <input type="text" id="inputDefaultClass" class="text-input" value="9th" style="width: 80px;" />
+              </div>
+              <div class="field-group">
+                <label for="inputDefaultGroup">Default Group</label>
+                <input type="text" id="inputDefaultGroup" class="text-input" value="Science" style="width: 95px;" />
+              </div>
+              <div class="field-group">
+                <label for="inputExamCenter">Exam Center</label>
+                <input type="text" id="inputExamCenter" class="text-input" value="GHS BADWAN" style="width: 115px;" />
+              </div>
+              <button type="button" class="btn btn-primary" onclick="generateFromInputs()">Generate Slips</button>
+              <button type="button" class="btn btn-sm" title="Apply Default Class, Group & Exam Center to all active slips" onclick="applyGroupCenterToAll()">Apply Class/Group/Center</button>
+
+              <div class="field-group">
+                <label for="selectLayoutMode">Slips Per A4 Page</label>
+                <select id="selectLayoutMode" class="select-input" style="width: 140px;" onchange="onLayoutModeChange(this.value)">
+                  <option value="2">2 Slips / A4 Page</option>
+                  <option value="1">1 Slip / A4 Page</option>
+                </select>
+              </div>
+
+              <div class="field-group">
+                <label for="selectPhotosStartSlip">Photo Start From</label>
+                <select id="selectPhotosStartSlip" class="select-input" style="width: 112px;"></select>
+              </div>
+              <div class="field-group">
+                <label>&nbsp;</label>
+                <label for="inputBulkPhotos" class="btn btn-success">Upload All Photos</label>
+                <input type="file" id="inputBulkPhotos" class="visually-hidden-input" accept="image/*" multiple onchange="handleBulkPhotoFiles(this.files)" />
+              </div>
+              <div class="field-group">
+                <label>&nbsp;</label>
+                <button type="button" class="btn" onclick="clearAllPhotos()">Clear Photos</button>
+              </div>
+            </div>
+
+            <!-- Print Filter & Search Row -->
+            <div class="inline-form-row" style="margin-top: 9px; padding-top: 8px; border-top: 1px dashed #cbd5e1;">
+              <div class="field-group">
+                <label for="inputSearchFilter">Search Name / Roll No</label>
+                <input type="text" id="inputSearchFilter" class="text-input" placeholder="Search..." style="width: 165px;" oninput="onFilterChange()" />
+              </div>
+              <div class="field-group">
+                <label for="inputPrintFrom">Print/Show From Slip #</label>
+                <input type="number" id="inputPrintFrom" class="text-input" value="1" min="1" style="width: 110px;" oninput="onFilterChange()" />
+              </div>
+              <div class="field-group">
+                <label for="inputPrintTo">To Slip # (0 = All)</label>
+                <input type="number" id="inputPrintTo" class="text-input" value="0" min="0" style="width: 110px;" oninput="onFilterChange()" />
+              </div>
+              <button type="button" class="btn btn-sm" onclick="resetFilters()">Show All Slips</button>
+
+              <label class="checkbox-inline" for="chkEmptyPhotosOnly" style="margin-left: auto;">
+                <input type="checkbox" id="chkEmptyPhotosOnly" />
+                Fill empty PHOTO boxes only (Zero repeats)
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <!-- SECTION 2: ON/OFF Feature Toggles & Editable Headings/Assets -->
+        <div class="section-card">
+          <div class="section-card-title">
+            <span>2. Options ON / OFF &amp; Editable Headings / Labels (سب کچھ آن/آف اور ایڈٹ کریں)</span>
+            <button type="button" class="btn btn-sm btn-info" onclick="toggleSectionPanel('panelOptionsBody', this)">Show Options &amp; Headings ▼</button>
+          </div>
+
+          <div id="panelOptionsBody" class="collapsible-body is-collapsed">
+            <div class="toggles-grid">
+              <label class="toggle-pill-card"><span>Show PHOTO Box</span><input type="checkbox" id="chkShowPhotoBox" onchange="onToggleConfig('showPhotoBox', this.checked)" /></label>
+              <label class="toggle-pill-card"><span>Show OMR Bubble Grid</span><input type="checkbox" id="chkShowOmrMatrix" onchange="onToggleConfig('showOmrMatrix', this.checked)" /></label>
+              <label class="toggle-pill-card"><span>Show Datesheet Table</span><input type="checkbox" id="chkShowDatesheet" onchange="onToggleConfig('showDatesheet', this.checked)" /></label>
+              <label class="toggle-pill-card"><span>Plain B&amp;W Table Header</span><input type="checkbox" id="chkPlainBwTableHeader" onchange="onToggleConfig('plainBwTableHeader', this.checked)" /></label>
+              <label class="toggle-pill-card"><span>Show Cut Divider (- - -)</span><input type="checkbox" id="chkShowCutDivider" onchange="onToggleConfig('showCutDivider', this.checked)" /></label>
+              <label class="toggle-pill-card"><span>Show QR Code (Top-Right)</span><input type="checkbox" id="chkShowQrCode" onchange="onToggleConfig('showQrCode', this.checked)" /></label>
+              <label class="toggle-pill-card"><span>Show School Logo (Top-Left)</span><input type="checkbox" id="chkShowSchoolLogo" onchange="onToggleConfig('showSchoolLogo', this.checked)" /></label>
+              <label class="toggle-pill-card"><span>B&amp;W School Logo (Print)</span><input type="checkbox" id="chkBwSchoolLogo" onchange="onToggleConfig('bwSchoolLogo', this.checked)" /></label>
+              <label class="toggle-pill-card"><span>B&amp;W Student Photos (Print)</span><input type="checkbox" id="chkBwPhotos" onchange="onToggleConfig('bwPhotos', this.checked)" /></label>
+              <label class="toggle-pill-card"><span>Show Father's Name</span><input type="checkbox" id="chkShowFatherName" onchange="onToggleConfig('showFatherName', this.checked)" /></label>
+              <label class="toggle-pill-card"><span>Show Class / Section</span><input type="checkbox" id="chkShowClassField" onchange="onToggleConfig('showClassField', this.checked)" /></label>
+              <label class="toggle-pill-card"><span>Show Slip Outer Border</span><input type="checkbox" id="chkShowSlipBorder" onchange="onToggleConfig('showSlipBorder', this.checked)" /></label>
+              <label class="toggle-pill-card"><span>Show Roll No Barcode</span><input type="checkbox" id="chkShowBarcode" onchange="onToggleConfig('showBarcode', this.checked)" /></label>
+              <label class="toggle-pill-card"><span>Show Watermark</span><input type="checkbox" id="chkShowWatermark" onchange="onToggleConfig('showWatermark', this.checked)" /></label>
+              <label class="toggle-pill-card"><span>Show Principal Signature</span><input type="checkbox" id="chkShowSignatures" onchange="onToggleConfig('showSignatures', this.checked)" /></label>
+              <label class="toggle-pill-card"><span>Show Issue Date</span><input type="checkbox" id="chkShowIssueDate" onchange="onToggleConfig('showIssueDate', this.checked)" /></label>
+              <label class="toggle-pill-card"><span>Show Exam Instructions</span><input type="checkbox" id="chkShowInstructions" onchange="onToggleConfig('showInstructions', this.checked)" /></label>
+              <label class="toggle-pill-card"><span>Compress Photos (Recommended)</span><input type="checkbox" id="chkCompressPhotos" onchange="onToggleConfig('compressPhotos', this.checked)" /></label>
+              <label class="toggle-pill-card"><span>Match Photo by Roll No Name</span><input type="checkbox" id="chkMatchPhotoByRoll" onchange="onToggleConfig('matchPhotoByRoll', this.checked)" /></label>
+              <label class="toggle-pill-card"><span>Auto-Save in Browser</span><input type="checkbox" id="chkAutoSaveLocal" onchange="onToggleConfig('autoSaveLocal', this.checked)" /></label>
+            </div>
+
+            <div class="settings-grid">
+              <div class="field-group">
+                <label for="cfgSchoolHeading">Top Main Heading</label>
+                <input type="text" id="cfgSchoolHeading" class="text-input" oninput="onConfigTextChange('schoolHeading', this.value)" />
+              </div>
+              <div class="field-group">
+                <label for="cfgDocType">Slip Type Heading</label>
+                <input type="text" id="cfgDocType" class="text-input" oninput="onConfigTextChange('docType', this.value)" />
+              </div>
+              <div class="field-group">
+                <label for="cfgExamTitle">Examination Title</label>
+                <input type="text" id="cfgExamTitle" class="text-input" oninput="onConfigTextChange('examTitle', this.value)" />
+              </div>
+              <div class="field-group">
+                <label for="cfgTheoryHeading">Datesheet Heading</label>
+                <input type="text" id="cfgTheoryHeading" class="text-input" oninput="onConfigTextChange('theoryHeading', this.value)" />
+              </div>
+              <div class="field-group">
+                <label for="cfgLabelName">Name Label</label>
+                <input type="text" id="cfgLabelName" class="text-input" oninput="onConfigTextChange('labelName', this.value)" />
+              </div>
+              <div class="field-group">
+                <label for="cfgLabelFather">Father Name Label</label>
+                <input type="text" id="cfgLabelFather" class="text-input" oninput="onConfigTextChange('labelFather', this.value)" />
+              </div>
+              <div class="field-group">
+                <label for="cfgLabelClass">Class / Sec Label</label>
+                <input type="text" id="cfgLabelClass" class="text-input" oninput="onConfigTextChange('labelClass', this.value)" />
+              </div>
+              <div class="field-group">
+                <label for="cfgLabelGroup">Group Label</label>
+                <input type="text" id="cfgLabelGroup" class="text-input" oninput="onConfigTextChange('labelGroup', this.value)" />
+              </div>
+              <div class="field-group">
+                <label for="cfgLabelCenter">Center Label</label>
+                <input type="text" id="cfgLabelCenter" class="text-input" oninput="onConfigTextChange('labelCenter', this.value)" />
+              </div>
+              <div class="field-group">
+                <label for="cfgLabelRoll">Roll No Label</label>
+                <input type="text" id="cfgLabelRoll" class="text-input" oninput="onConfigTextChange('labelRoll', this.value)" />
+              </div>
+              <div class="field-group">
+                <label for="cfgPrincipalSignLabel">Principal/Controller Text</label>
+                <input type="text" id="cfgPrincipalSignLabel" class="text-input" oninput="onConfigTextChange('principalSignLabel', this.value)" />
+              </div>
+              <div class="field-group">
+                <label for="cfgLabelIssueDate">Issue Date Label</label>
+                <input type="text" id="cfgLabelIssueDate" class="text-input" oninput="onConfigTextChange('labelIssueDate', this.value)" />
+              </div>
+              <div class="field-group">
+                <label for="cfgIssueDateText">Issue Date Value</label>
+                <input type="text" id="cfgIssueDateText" class="text-input" oninput="onConfigTextChange('issueDateText', this.value)" />
+              </div>
+              <div class="field-group">
+                <label for="cfgWatermarkText">Watermark Text</label>
+                <input type="text" id="cfgWatermarkText" class="text-input" oninput="onConfigTextChange('watermarkText', this.value)" />
+              </div>
+              <div class="field-group" style="grid-column: span 2;">
+                <label for="cfgInstructionsText">Instructions Text</label>
+                <input type="text" id="cfgInstructionsText" class="text-input" oninput="onConfigTextChange('instructionsText', this.value)" />
+              </div>
+            </div>
+
+            <div class="inline-form-row" style="margin-top: 9px;">
+              <label for="inputSchoolLogo" class="btn btn-sm btn-info">Upload School Logo (Left)</label>
+              <button type="button" class="btn btn-sm" onclick="clearAsset('schoolLogoData')">Remove Logo</button>
+              <label for="inputPrincipalSign" class="btn btn-sm btn-info">Upload Principal Sign/Stamp</label>
+              <button type="button" class="btn btn-sm" onclick="clearAsset('principalSignData')">Remove Sign</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- SECTION 3: Dynamic Datesheet Editor -->
+        <div class="section-card">
+          <div class="section-card-title">
+            <span>3. Datesheet Editor — Add / Edit / Remove Papers (ڈیٹ شیٹ ایڈٹ کریں)</span>
+            <button type="button" class="btn btn-sm btn-info" onclick="toggleSectionPanel('panelDatesheetBody', this)">Show Datesheet Editor ▼</button>
+          </div>
+
+          <div id="panelDatesheetBody" class="collapsible-body is-collapsed">
+            <div class="ds-editor-wrap">
+              <table class="ds-editor-table">
+                <thead>
+                  <tr>
+                    <th style="width: 6%;">S#</th>
+                    <th style="width: 30%;">Paper Name</th>
+                    <th style="width: 10%;">Class</th>
+                    <th style="width: 14%;">Date</th>
+                    <th style="width: 13%;">Day</th>
+                    <th style="width: 13%;">Morning Time</th>
+                    <th style="width: 9%;">Afternoon</th>
+                    <th style="width: 5%;">Del</th>
+                  </tr>
+                </thead>
+                <tbody id="datesheetEditorTbody"></tbody>
+              </table>
+            </div>
+            <div class="tool-footer-row">
+              <div style="display: flex; gap: 6px; flex-wrap: wrap;">
+                <button type="button" class="btn btn-sm btn-primary" onclick="addDatesheetRow()">+ Add Paper Row</button>
+                <button type="button" class="btn btn-sm" onclick="resetDefaultDatesheet()">Restore Default Datesheet</button>
+              </div>
+              <span style="font-size: 11px; color: #475569;">Changes update all slips automatically.</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- SECTION 4: Photo-to-Name Cards + Bulk Names + Excel/CSV Import -->
+        <div class="section-card">
+          <div class="section-card-title">
+            <span>4. Student Names Entry — Photo-to-Name Cards, Bulk Text &amp; Excel/CSV (تصویر دیکھ کر نام لکھیں)</span>
+            <span id="namesCounterPill" class="counter-pill">0 custom names</span>
+          </div>
+
+          <div class="collapsible-body">
+            <div class="names-workspace-grid">
+              <!-- Left: Visual Photo-to-Name Entry Grid -->
+              <div class="sub-panel-box">
+                <div class="sub-panel-header">
+                  <span class="sub-panel-title">Photo-to-Name Cards (Click Photo to Upload/Replace)</span>
+                  <span class="urdu-badge-inline">تصویر دیکھ کر نام لکھیں</span>
+                </div>
+                <div style="font-size: 11px; color: #475569; margin-bottom: 7px;">
+                  Naam likh kar <strong>Enter</strong> ya <strong>Down Arrow</strong> dabayein to aglay student par chala jayega.
+                </div>
+                <div id="photoNameCardsGrid" class="photo-name-cards-grid"></div>
+              </div>
+
+              <!-- Right: Tabs for Bulk Names vs Excel/CSV Paste -->
+              <div class="sub-panel-box">
+                <div class="mode-tabs-bar">
+                  <button type="button" id="tabBtnBulk" class="tab-btn is-active" onclick="switchNameTab('bulk')">Bulk Names</button>
+                  <button type="button" id="tabBtnExcel" class="tab-btn" onclick="switchNameTab('excel')">Excel / CSV Import</button>
+                </div>
+
+                <!-- Tab 1: Bulk Textarea -->
+                <div id="tabPanelBulk">
+                  <div style="display: flex; align-items: center; justify-content: space-between; gap: 6px; margin-bottom: 6px;">
+                    <label for="selectNamesStartSlip" style="font-size: 11px; font-weight: bold; color: #334155;">Start From Slip #:</label>
+                    <select id="selectNamesStartSlip" class="select-input" style="height: 26px; padding: 2px 6px; font-size: 11px;"></select>
+                  </div>
+                  <textarea id="textareaBulkNames" class="bulk-textarea" placeholder="Paste names (one per line):
+Ali Khan
+Muhammad Usman
+Bilal Ahmed" oninput="applyBulkNamesFromTextarea(false)"></textarea>
+                  <div class="tool-footer-row">
+                    <div style="display: flex; gap: 6px; flex-wrap: wrap;">
+                      <button type="button" class="btn btn-sm btn-primary" onclick="applyBulkNamesFromTextarea(true)">Apply Names</button>
+                      <button type="button" class="btn btn-sm" onclick="clearAllNames()">Clear Names</button>
+                    </div>
+                    <span style="font-size: 10.5px; color: #64748b;">Auto-syncs with slips</span>
+                  </div>
+                </div>
+
+                <!-- Tab 2: Excel / CSV Import & Export -->
+                <div id="tabPanelExcel" style="display: none;">
+                  <div style="font-size: 11px; color: #334155; margin-bottom: 6px;">
+                    Paste from Excel (<code>RollNo [Tab] Name [Tab] FatherName [Tab] Class [Tab] Group</code>) or CSV:
+                  </div>
+                  <textarea id="textareaExcelPaste" class="bulk-textarea" placeholder="205501	Ali Khan	Tariq Mehmood	9th	Science
+205502	Bilal Ahmed	Sajid Ali	9th	Science"></textarea>
+                  <div class="tool-footer-row">
+                    <div style="display: flex; gap: 6px; flex-wrap: wrap;">
+                      <button type="button" class="btn btn-sm btn-primary" onclick="applyExcelPaste()">Import Pasted Data</button>
+                      <label for="inputCsvFile" class="btn btn-sm btn-info">Import .CSV</label>
+                      <button type="button" class="btn btn-sm btn-success" onclick="exportCsvFile()">Export .CSV</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PRINT PREVIEW / SANDBOX FALLBACK MODAL -->
+  <div id="printFallbackModal" class="preview-modal-backdrop no-print" onclick="closePrintFallbackModal(event)">
+    <div class="preview-modal-card" onclick="event.stopPropagation()">
+      <div style="display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid #e2e8f0; padding-bottom: 10px; margin-bottom: 12px;">
+        <h3 style="margin: 0; font-size: 15px; color: #0f172a;">Print / Save as PDF Instructions</h3>
+        <button type="button" class="btn btn-sm" onclick="closePrintFallbackModal()">Close ✕</button>
+      </div>
+      <p style="margin: 0 0 10px 0; font-size: 13px; color: #334155; line-height: 1.5;">
+        If your browser preview blocked direct printing, click <strong>Download HTML File</strong> below and open it in <strong>Chrome</strong> or <strong>Edge</strong> to Print / Save as PDF cleanly.
+      </p>
+      <div class="urdu-line" style="margin-bottom: 12px;">
+        اگر پرنٹ بلاک ہو تو نیچے دیے گئے <strong>Download HTML File</strong> بٹن سے فائل ڈاؤن لوڈ کریں اور <strong>Chrome</strong> یا <strong>Edge</strong> میں کھول کر پرنٹ / PDF بنائیں۔
+      </div>
+      <div style="display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-end;">
+        <button type="button" class="btn btn-dark" onclick="handleDownloadHtml()">Download HTML File</button>
+        <button type="button" class="btn btn-primary" onclick="retryDirectPrint()">Try Browser Print Again</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- SLIPS RENDER TARGET -->
+  <div id="slipsContainer" class="slips-viewport"></div>
+
+  <!-- HIDDEN FILE INPUTS -->
+  <input type="file" id="inputSinglePhoto" class="visually-hidden-input" accept="image/*" onchange="handleSinglePhotoFile(this.files)" />
+  <input type="file" id="inputSchoolLogo" class="visually-hidden-input" accept="image/*" onchange="handleAssetUpload('schoolLogoData', this)" />
+  <input type="file" id="inputPrincipalSign" class="visually-hidden-input" accept="image/*" onchange="handleAssetUpload('principalSignData', this)" />
+  <input type="file" id="inputCsvFile" class="visually-hidden-input" accept=".csv,.txt" onchange="handleCsvFileUpload(this)" />
+
+  <!-- EMBEDDED SAVED STATE -->
+  <script id="appStateScript" type="application/json">null</script>
+  <script>
+    /* =========================================================================
+       GHS BADWAN — PROFESSIONAL ROLL NO SLIP GENERATOR ENGINE (PART A)
+       ========================================================================= */
+    var LOCAL_STORAGE_KEY = "GHS_BADWAN_SLIP_PRO_STATE_V3";
+    var BASE_ROLL = 205501;
+
+    var DEFAULT_DATESHEET = [
+      { sno: "1", paper: "Islamyat (C)", cls: "9th", date: "01-12-2026", day: "Tuesday", morning: "09:00 AM", afternoon: "--" },
+      { sno: "2", paper: "Pakistan Studies", cls: "9th", date: "03-12-2026", day: "Thursday", morning: "09:00 AM", afternoon: "--" },
+      { sno: "3", paper: "Physics", cls: "9th", date: "05-12-2026", day: "Saturday", morning: "09:00 AM", afternoon: "--" },
+      { sno: "4", paper: "English", cls: "9th", date: "08-12-2026", day: "Tuesday", morning: "09:00 AM", afternoon: "--" },
+      { sno: "5", paper: "Mutaliae-Quran-e-Hakeem", cls: "9th", date: "10-12-2026", day: "Thursday", morning: "09:00 AM", afternoon: "--" },
+      { sno: "6", paper: "Biology", cls: "9th", date: "12-12-2026", day: "Saturday", morning: "09:00 AM", afternoon: "--" },
+      { sno: "7", paper: "Mathematics", cls: "9th", date: "15-12-2026", day: "Tuesday", morning: "09:00 AM", afternoon: "--" },
+      { sno: "8", paper: "Chemistry", cls: "9th", date: "17-12-2026", day: "Thursday", morning: "09:00 AM", afternoon: "--" },
+      { sno: "9", paper: "Urdu", cls: "9th", date: "19-12-2026", day: "Saturday", morning: "09:00 AM", afternoon: "--" }
+    ];
+
+    var DEFAULT_CONFIG = {
+      schoolHeading: "GHS BADWAN",
+      docType: "ROLL NO SLIP",
+      examTitle: "SSC 9TH PRE-BOARD EXAMINATION 2026",
+      theoryHeading: "Theory examination:",
+      labelName: "Name:",
+      labelFather: "Father Name:",
+      labelClass: "Class / Sec:",
+      labelGroup: "Group:",
+      labelCenter: "Exam Center:",
+      labelRoll: "Roll No:",
+      principalSignLabel: "Principal / Controller",
+      labelIssueDate: "Issue Date:",
+      issueDateText: "09-12-2026",
+      watermarkText: "GHS BADWAN",
+      instructionsText: "1. Bring this Roll No Slip daily to the Exam Hall.  2. Mobile phones & smart watches are strictly prohibited.  3. Reach 15 minutes before paper time.",
+      slipsPerPage: 2,
+      showPhotoBox: true,
+      showOmrMatrix: true,
+      showDatesheet: true,
+      plainBwTableHeader: false,
+      showCutDivider: true,
+      showQrCode: true,
+      showSchoolLogo: false,
+      bwSchoolLogo: false,
+      bwPhotos: false,
+      showFatherName: false,
+      showClassField: false,
+      showSlipBorder: false,
+      showBarcode: false,
+      showWatermark: false,
+      showSignatures: false,
+      showIssueDate: false,
+      showInstructions: false,
+      compressPhotos: true,
+      matchPhotoByRoll: false,
+      autoSaveLocal: true,
+      schoolLogoData: null,
+      principalSignData: null
+    };
+
+    var appConfig = cloneObj(DEFAULT_CONFIG);
+    var datesheetRows = cloneObj(DEFAULT_DATESHEET);
+    var slipsData = [];
+    var activeSingleSlipIndex = -1;
+    var autoSaveTimer = null;
+
+    function cloneObj(o) {
+      return JSON.parse(JSON.stringify(o));
+    }
+
+    function escapeHtml(str) {
+      return String(str === undefined || str === null ? "" : str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function padSixDigits(val) {
+      var digits = String(val === undefined || val === null ? "" : val).replace(/[^0-9]/g, "");
+      if (digits.length > 6) digits = digits.slice(0, 6);
+      while (digits.length < 6) digits = "0" + digits;
+      return digits;
+    }
+
+    function getDefaultStudentLabel(rollStr, fallbackIndex) {
+      var rNum = parseInt(String(rollStr || "").replace(/[^0-9]/g, ""), 10);
+      if (!isNaN(rNum) && rNum >= BASE_ROLL && rNum <= BASE_ROLL + 199) {
+        return "STUDENT " + (rNum - BASE_ROLL + 1);
+      }
+      return "STUDENT " + (fallbackIndex + 1);
+    }
+
+    function setStatus(msg, isWarning) {
+      try {
+        var strip = document.getElementById("statusStrip");
+        var msgEl = document.getElementById("statusMessage");
+        if (msgEl) msgEl.textContent = msg;
+        if (strip) strip.className = isWarning ? "status-strip is-warning" : "status-strip";
+      } catch (e) {}
+    }
+
+    /* =========================================================================
+       PURE OFFLINE QR CODE GENERATOR (ISO 18004, BYTE MODE, EC-L, V1-V5)
+       ========================================================================= */
+    var QR_EXP = new Array(256);
+    var QR_LOG = new Array(256);
+    (function initQrGalois() {
+      var x = 1;
+      for (var i = 0; i < 255; i++) {
+        QR_EXP[i] = x;
+        QR_LOG[x] = i;
+        x = (x << 1) ^ (x & 0x80 ? 0x11d : 0);
+      }
+      QR_EXP[255] = 1;
+    })();
+
+    function qrGfMul(a, b) {
+      if (a === 0 || b === 0) return 0;
+      return QR_EXP[(QR_LOG[a] + QR_LOG[b]) % 255];
+    }
+
+    function qrPolyMul(p1, p2) {
+      var res = new Array(p1.length + p2.length - 1);
+      for (var i = 0; i < res.length; i++) res[i] = 0;
+      for (var a = 0; a < p1.length; a++) {
+        for (var b = 0; b < p2.length; b++) {
+          res[a + b] ^= qrGfMul(p1[a], p2[b]);
+        }
+      }
+      return res;
+    }
+
+    function qrRsEncode(data, ecCount) {
+      var gen = [1];
+      for (var i = 0; i < ecCount; i++) {
+        gen = qrPolyMul(gen, [1, QR_EXP[i]]);
+      }
+      var rem = data.slice();
+      for (var z = 0; z < ecCount; z++) rem.push(0);
+      for (var j = 0; j < data.length; j++) {
+        var factor = rem[j];
+        if (factor !== 0) {
+          for (var k = 0; k < gen.length; k++) {
+            rem[j + k] ^= qrGfMul(gen[k], factor);
+          }
+        }
+      }
+      return rem.slice(data.length);
+    }
+
+    function qrStringToUtf8Bytes(str) {
+      var utf8 = unescape(encodeURIComponent(String(str || "")));
+      var out = [];
+      for (var i = 0; i < utf8.length; i++) out.push(utf8.charCodeAt(i));
+      return out;
+    }
+
+    function qrFormatBits(mask) {
+      var d = (1 << 3) | mask;
+      var rem = d << 10;
+      for (var bit = 14; bit >= 10; bit--) {
+        if ((rem >> bit) & 1) rem ^= (0x537 << (bit - 10));
+      }
+      return ((d << 10) | rem) ^ 0x5412;
+    }
+
+    function buildQrSvg(text) {
+      var bytes = qrStringToUtf8Bytes(text);
+      if (bytes.length > 106) bytes = bytes.slice(0, 106);
+
+      var specs = [
+        { v: 1, size: 21, dataCap: 19, ec: 7, maxBytes: 17 },
+        { v: 2, size: 25, dataCap: 34, ec: 10, maxBytes: 32 },
+        { v: 3, size: 29, dataCap: 55, ec: 15, maxBytes: 53 },
+        { v: 4, size: 33, dataCap: 80, ec: 20, maxBytes: 78 },
+        { v: 5, size: 37, dataCap: 108, ec: 26, maxBytes: 106 }
+      ];
+      var spec = specs[specs.length - 1];
+      for (var s = 0; s < specs.length; s++) {
+        if (bytes.length <= specs[s].maxBytes) { spec = specs[s]; break; }
+      }
+
+      var bits = [];
+      function pushBits(val, len) {
+        for (var b = len - 1; b >= 0; b--) bits.push((val >> b) & 1);
+      }
+      pushBits(4, 4);
+      pushBits(bytes.length, 8);
+      for (var i = 0; i < bytes.length; i++) pushBits(bytes[i], 8);
+      var maxDataBits = spec.dataCap * 8;
+      var term = Math.min(4, maxDataBits - bits.length);
+      for (var t = 0; t < term; t++) bits.push(0);
+      while (bits.length % 8 !== 0) bits.push(0);
+
+      var dataBytes = [];
+      for (var bi = 0; bi < bits.length; bi += 8) {
+        var byteVal = 0;
+        for (var k = 0; k < 8; k++) byteVal = (byteVal << 1) | bits[bi + k];
+        dataBytes.push(byteVal);
+      }
+      var padToggle = true;
+      while (dataBytes.length < spec.dataCap) {
+        dataBytes.push(padToggle ? 0xEC : 0x11);
+        padToggle = !padToggle;
+      }
+
+      var ecBytes = qrRsEncode(dataBytes, spec.ec);
+      var allBytes = dataBytes.concat(ecBytes);
+      var size = spec.size;
+
+      function createMatrix() {
+        var mod = [];
+        var fn = [];
+        for (var r = 0; r < size; r++) {
+          mod[r] = [];
+          fn[r] = [];
+          for (var c = 0; c < size; c++) { mod[r][c] = false; fn[r][c] = false; }
+        }
+        function setFn(r, c, val) {
+          if (r >= 0 && r < size && c >= 0 && c < size) { mod[r][c] = !!val; fn[r][c] = true; }
+        }
+        function drawFinder(r0, c0) {
+          for (var dr = -1; dr <= 7; dr++) {
+            for (var dc = -1; dc <= 7; dc++) {
+              var on = (dr >= 0 && dr <= 6 && dc >= 0 && dc <= 6) &&
+                (dr === 0 || dr === 6 || dc === 0 || dc === 6 || (dr >= 2 && dr <= 4 && dc >= 2 && dc <= 4));
+              setFn(r0 + dr, c0 + dc, on);
+            }
+          }
+        }
+        drawFinder(0, 0);
+        drawFinder(0, size - 7);
+        drawFinder(size - 7, 0);
+
+        if (spec.v >= 2) {
+          var ap = size - 7;
+          for (var ar = -2; ar <= 2; ar++) {
+            for (var ac = -2; ac <= 2; ac++) {
+              setFn(ap + ar, ap + ac, Math.max(Math.abs(ar), Math.abs(ac)) !== 1);
+            }
+          }
+        }
+
+        for (var ti = 8; ti <= size - 9; ti++) {
+          setFn(6, ti, ti % 2 === 0);
+          setFn(ti, 6, ti % 2 === 0);
+        }
+        setFn(size - 8, 8, true);
+
+        for (var fi = 0; fi <= 8; fi++) {
+          if (!fn[8][fi]) setFn(8, fi, false);
+          if (!fn[fi][8]) setFn(fi, 8, false);
+          if (fi < 8) setFn(8, size - 1 - fi, false);
+          if (fi < 7) setFn(size - 1 - fi, 8, false);
+        }
+
+        var bitIdx = 0;
+        var totalBits = allBytes.length * 8;
+        var up = true;
+        for (var col = size - 1; col >= 1; col -= 2) {
+          if (col === 6) col--;
+          for (var step = 0; step < size; step++) {
+            var r = up ? (size - 1 - step) : step;
+            for (var dc = 0; dc < 2; dc++) {
+              var cc = col - dc;
+              if (!fn[r][cc]) {
+                var bit = false;
+                if (bitIdx < totalBits) {
+                  bit = ((allBytes[bitIdx >> 3] >> (7 - (bitIdx & 7))) & 1) === 1;
+                  bitIdx++;
+                }
+                mod[r][cc] = bit;
+              }
+            }
+          }
+          up = !up;
+        }
+        return { mod: mod, fn: fn };
+      }
+
+      function maskCond(mask, r, c) {
+        switch (mask) {
+          case 0: return (r + c) % 2 === 0;
+          case 1: return r % 2 === 0;
+          case 2: return c % 3 === 0;
+          case 3: return (r + c) % 3 === 0;
+          case 4: return (Math.floor(r / 2) + Math.floor(c / 3)) % 2 === 0;
+          case 5: return ((r * c) % 2) + ((r * c) % 3) === 0;
+          case 6: return (((r * c) % 2) + ((r * c) % 3)) % 2 === 0;
+          default: return (((r + c) % 2) + ((r * c) % 3)) % 2 === 0;
+        }
+      }
+
+      var base = createMatrix();
+      var bestMask = 0;
+      var bestScore = 1e9;
+      var bestMod = null;
+
+      for (var m = 0; m < 8; m++) {
+        var mod = [];
+        for (var r = 0; r < size; r++) {
+          mod[r] = base.mod[r].slice();
+          for (var c = 0; c < size; c++) {
+            if (!base.fn[r][c] && maskCond(m, r, c)) mod[r][c] = !mod[r][c];
+          }
+        }
+        var fmt = qrFormatBits(m);
+        for (var fb = 0; fb < 15; fb++) {
+          var vBit = ((fmt >> fb) & 1) === 1;
+          if (fb < 6) mod[fb][8] = vBit;
+          else if (fb < 8) mod[fb + 1][8] = vBit;
+          else if (fb === 8) mod[8][7] = vBit;
+          else mod[8][14 - fb] = vBit;
+
+          if (fb < 8) mod[8][size - 1 - fb] = vBit;
+          else mod[size - 15 + fb][8] = vBit;
+        }
+
+        var score = 0;
+        var darkCount = 0;
+        for (var sr = 0; sr < size; sr++) {
+          var runR = 1, runC = 1;
+          for (var sc = 0; sc < size; sc++) {
+            if (mod[sr][sc]) darkCount++;
+            if (sc > 0) {
+              if (mod[sr][sc] === mod[sr][sc - 1]) runR++; else { if (runR >= 5) score += 3 + (runR - 5); runR = 1; }
+              if (mod[sc][sr] === mod[sc - 1][sr]) runC++; else { if (runC >= 5) score += 3 + (runC - 5); runC = 1; }
+            }
+            if (sr < size - 1 && sc < size - 1) {
+              var b0 = mod[sr][sc];
+              if (b0 === mod[sr][sc + 1] && b0 === mod[sr + 1][sc] && b0 === mod[sr + 1][sc + 1]) score += 3;
+            }
+          }
+          if (runR >= 5) score += 3 + (runR - 5);
+          if (runC >= 5) score += 3 + (runC - 5);
+        }
+        score += Math.abs(Math.round((darkCount * 100) / (size * size)) - 50) * 2;
+        if (score < bestScore) { bestScore = score; bestMask = m; bestMod = mod; }
+      }
+
+      var quiet = 2;
+      var vb = size + quiet * 2;
+      var pathD = "";
+      for (var pr = 0; pr < size; pr++) {
+        for (var pc = 0; pc < size; pc++) {
+          if (bestMod[pr][pc]) {
+            pathD += "M" + (pc + quiet) + "," + (pr + quiet) + "h1v1h-1z";
+          }
+        }
+      }
+      return '<svg viewBox="0 0 ' + vb + ' ' + vb + '" xmlns="http://www.w3.org/2000/svg" shape-rendering="crispEdges"><rect width="' + vb + '" height="' + vb + '" fill="#ffffff"/><path d="' + pathD + '" fill="#000000"/></svg>';
+    }
+
+    /* =========================================================================
+       OFFLINE CODE-39 BARCODE GENERATOR (PURE SVG)
+       ========================================================================= */
+    var CODE39_MAP = {
+      "0":"nnnwwnwnn","1":"wnnwnnnnw","2":"nnwwnnnnw","3":"wnwwnnnnn",
+      "4":"nnnwwnnnw","5":"wnnwwnnnn","6":"nnwwwnnnn","7":"nnnwnnwnw",
+      "8":"wnnwnnwnn","9":"nnwwnnwnn","*":"nwnnwnwnn"
+    };
+
+    function buildCode39Svg(text) {
+      var encoded = "*" + String(text).replace(/[^0-9]/g, "") + "*";
+      var x = 0, rects = "", height = 20;
+      for (var i = 0; i < encoded.length; i++) {
+        var pattern = CODE39_MAP[encoded[i]] || CODE39_MAP["0"];
+        for (var j = 0; j < pattern.length; j++) {
+          var w = pattern[j] === "w" ? 2.2 : 1;
+          if (j % 2 === 0) rects += '<rect x="' + x + '" y="0" width="' + w + '" height="' + height + '" fill="#000000"/>';
+          x += w;
+        }
+        x += 1.1;
+      }
+      return '<svg width="' + Math.ceil(x) + '" height="' + height + '" viewBox="0 0 ' + x + ' ' + height + '" xmlns="http://www.w3.org/2000/svg">' + rects + "</svg>";
+    }
+
+    /* =========================================================================
+       AUTO-SAVE, CONTROLS SYNC & DATESHEET EDITOR
+       ========================================================================= */
+    function scheduleAutoSave() {
+      if (!appConfig.autoSaveLocal) return;
+      if (autoSaveTimer) clearTimeout(autoSaveTimer);
+      autoSaveTimer = setTimeout(saveStateToLocalStorage, 450);
+    }
+
+    function buildFullStateObject() {
+      return {
+        startRoll: document.getElementById("inputStartRoll").value,
+        totalSlips: document.getElementById("inputTotalSlips").value,
+        defaultClass: document.getElementById("inputDefaultClass").value,
+        defaultGroup: document.getElementById("inputDefaultGroup").value,
+        examCenter: document.getElementById("inputExamCenter").value,
+        bulkNames: document.getElementById("textareaBulkNames").value,
+        appConfig: appConfig,
+        datesheetRows: datesheetRows,
+        slipsData: slipsData
+      };
+    }
+
+    function saveStateToLocalStorage() {
+      try {
+        if (!appConfig.autoSaveLocal || typeof localStorage === "undefined") return;
+        localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(buildFullStateObject()));
+      } catch (e) {}
+    }
+
+    function resetAllSavedData() {
+      if (!confirm("Are you sure you want to reset all saved names, photos, and settings to defaults?")) return;
+      try {
+        if (typeof localStorage !== "undefined") localStorage.removeItem(LOCAL_STORAGE_KEY);
+        appConfig = cloneObj(DEFAULT_CONFIG);
+        datesheetRows = cloneObj(DEFAULT_DATESHEET);
+        document.getElementById("inputDefaultClass").value = "9th";
+        syncControlsFromConfig();
+        renderDatesheetEditor();
+        createBatch(205501, 20, "9th", "Science", "GHS BADWAN", "Default Reset");
+        setStatus("All settings, datesheet & slips reset to defaults.", false);
+      } catch (e) {}
+    }
+
+    function syncControlsFromConfig() {
+      try {
+        document.getElementById("selectLayoutMode").value = String(appConfig.slipsPerPage || 2);
+        document.getElementById("chkShowPhotoBox").checked = !!appConfig.showPhotoBox;
+        document.getElementById("chkShowOmrMatrix").checked = !!appConfig.showOmrMatrix;
+        document.getElementById("chkShowDatesheet").checked = !!appConfig.showDatesheet;
+        document.getElementById("chkPlainBwTableHeader").checked = !!appConfig.plainBwTableHeader;
+        document.getElementById("chkShowCutDivider").checked = !!appConfig.showCutDivider;
+        document.getElementById("chkShowQrCode").checked = !!appConfig.showQrCode;
+        document.getElementById("chkShowSchoolLogo").checked = !!appConfig.showSchoolLogo;
+        document.getElementById("chkBwSchoolLogo").checked = !!appConfig.bwSchoolLogo;
+        document.getElementById("chkBwPhotos").checked = !!appConfig.bwPhotos;
+        document.getElementById("chkShowFatherName").checked = !!appConfig.showFatherName;
+        document.getElementById("chkShowClassField").checked = !!appConfig.showClassField;
+        document.getElementById("chkShowSlipBorder").checked = !!appConfig.showSlipBorder;
+        document.getElementById("chkShowBarcode").checked = !!appConfig.showBarcode;
+        document.getElementById("chkShowWatermark").checked = !!appConfig.showWatermark;
+        document.getElementById("chkShowSignatures").checked = !!appConfig.showSignatures;
+        document.getElementById("chkShowIssueDate").checked = !!appConfig.showIssueDate;
+        document.getElementById("chkShowInstructions").checked = !!appConfig.showInstructions;
+        document.getElementById("chkCompressPhotos").checked = !!appConfig.compressPhotos;
+        document.getElementById("chkMatchPhotoByRoll").checked = !!appConfig.matchPhotoByRoll;
+        document.getElementById("chkAutoSaveLocal").checked = !!appConfig.autoSaveLocal;
+
+        document.getElementById("cfgSchoolHeading").value = appConfig.schoolHeading || "";
+        document.getElementById("cfgDocType").value = appConfig.docType || "";
+        document.getElementById("cfgExamTitle").value = appConfig.examTitle || "";
+        document.getElementById("cfgTheoryHeading").value = appConfig.theoryHeading || "";
+        document.getElementById("cfgLabelName").value = appConfig.labelName || "";
+        document.getElementById("cfgLabelFather").value = appConfig.labelFather || "";
+        document.getElementById("cfgLabelClass").value = appConfig.labelClass || "";
+        document.getElementById("cfgLabelGroup").value = appConfig.labelGroup || "";
+        document.getElementById("cfgLabelCenter").value = appConfig.labelCenter || "";
+        document.getElementById("cfgLabelRoll").value = appConfig.labelRoll || "";
+        document.getElementById("cfgPrincipalSignLabel").value = appConfig.principalSignLabel || "";
+        document.getElementById("cfgLabelIssueDate").value = appConfig.labelIssueDate || "";
+        document.getElementById("cfgIssueDateText").value = appConfig.issueDateText || "";
+        document.getElementById("cfgWatermarkText").value = appConfig.watermarkText || "";
+        document.getElementById("cfgInstructionsText").value = appConfig.instructionsText || "";
+
+        document.getElementById("brandTopBadge").textContent = appConfig.schoolHeading || "GHS BADWAN";
+        document.getElementById("panelMainHeading").textContent = (appConfig.schoolHeading || "GHS BADWAN") + " — Roll No Slip Generator";
+      } catch (e) {}
+    }
+
+    function onLayoutModeChange(val) {
+      appConfig.slipsPerPage = parseInt(val, 10) === 1 ? 1 : 2;
+      renderSlipsOnly();
+      scheduleAutoSave();
+      setStatus("Layout switched to " + appConfig.slipsPerPage + (appConfig.slipsPerPage === 1 ? " slip per A4 page." : " slips per A4 page."), false);
+    }
+
+    function onToggleConfig(key, checked) {
+      appConfig[key] = !!checked;
+      if (key === "showFatherName") renderPhotoNameCards();
+      renderSlipsOnly();
+      scheduleAutoSave();
+    }
+
+    function onConfigTextChange(key, value) {
+      appConfig[key] = value;
+      if (key === "schoolHeading") {
+        document.getElementById("brandTopBadge").textContent = value || "GHS BADWAN";
+        document.getElementById("panelMainHeading").textContent = (value || "GHS BADWAN") + " — Roll No Slip Generator";
+      }
+      renderSlipsOnly();
+      scheduleAutoSave();
+    }
+
+    function toggleSectionPanel(bodyId, btnEl) {
+      var body = document.getElementById(bodyId);
+      if (!body) return;
+      var collapsed = body.className.indexOf("is-collapsed") !== -1;
+      if (collapsed) {
+        body.className = "collapsible-body";
+        if (btnEl) btnEl.textContent = btnEl.textContent.replace("Show", "Hide").replace("▼", "▲");
+      } else {
+        body.className = "collapsible-body is-collapsed";
+        if (btnEl) btnEl.textContent = btnEl.textContent.replace("Hide", "Show").replace("▲", "▼");
+      }
+    }
+
+    function switchNameTab(tab) {
+      var isBulk = tab === "bulk";
+      document.getElementById("tabPanelBulk").style.display = isBulk ? "block" : "none";
+      document.getElementById("tabPanelExcel").style.display = isBulk ? "none" : "block";
+      document.getElementById("tabBtnBulk").className = isBulk ? "tab-btn is-active" : "tab-btn";
+      document.getElementById("tabBtnExcel").className = isBulk ? "tab-btn" : "tab-btn is-active";
+    }
+
+    function renderDatesheetEditor() {
+      var tbody = document.getElementById("datesheetEditorTbody");
+      if (!tbody) return;
+      var html = "";
+      for (var i = 0; i < datesheetRows.length; i++) {
+        var r = datesheetRows[i];
+        html +=
+          "<tr>" +
+            '<td><input type="text" class="ds-cell-input" value="' + escapeHtml(r.sno) + '" oninput="onDsCellEdit(' + i + ',\'sno\',this.value)" /></td>' +
+            '<td><input type="text" class="ds-cell-input" value="' + escapeHtml(r.paper) + '" oninput="onDsCellEdit(' + i + ',\'paper\',this.value)" /></td>' +
+            '<td><input type="text" class="ds-cell-input" value="' + escapeHtml(r.cls) + '" oninput="onDsCellEdit(' + i + ',\'cls\',this.value)" /></td>' +
+            '<td><input type="text" class="ds-cell-input" value="' + escapeHtml(r.date) + '" oninput="onDsCellEdit(' + i + ',\'date\',this.value)" /></td>' +
+            '<td><input type="text" class="ds-cell-input" value="' + escapeHtml(r.day) + '" oninput="onDsCellEdit(' + i + ',\'day\',this.value)" /></td>' +
+            '<td><input type="text" class="ds-cell-input" value="' + escapeHtml(r.morning) + '" oninput="onDsCellEdit(' + i + ',\'morning\',this.value)" /></td>' +
+            '<td><input type="text" class="ds-cell-input" value="' + escapeHtml(r.afternoon) + '" oninput="onDsCellEdit(' + i + ',\'afternoon\',this.value)" /></td>' +
+            '<td><button type="button" class="btn btn-sm btn-danger" onclick="deleteDatesheetRow(' + i + ')">✕</button></td>' +
+          "</tr>";
+      }
+      tbody.innerHTML = html;
+    }
+
+    function onDsCellEdit(rowIdx, field, val) {
+      if (!datesheetRows[rowIdx]) return;
+      datesheetRows[rowIdx][field] = val;
+      renderSlipsOnly();
+      scheduleAutoSave();
+    }
+
+    function addDatesheetRow() {
+      datesheetRows.push({ sno: String(datesheetRows.length + 1), paper: "New Subject", cls: "9th", date: "21-12-2026", day: "Monday", morning: "09:00 AM", afternoon: "--" });
+      renderDatesheetEditor();
+      renderSlipsOnly();
+      scheduleAutoSave();
+    }
+
+    function deleteDatesheetRow(idx) {
+      datesheetRows.splice(idx, 1);
+      renderDatesheetEditor();
+      renderSlipsOnly();
+      scheduleAutoSave();
+    }
+
+    function resetDefaultDatesheet() {
+      datesheetRows = cloneObj(DEFAULT_DATESHEET);
+      renderDatesheetEditor();
+      renderSlipsOnly();
+      scheduleAutoSave();
+      setStatus("Default datesheet restored.", false);
+    }
+    /* =========================================================================
+       FILTERING, SUMMARY, PHOTO-TO-NAME CARDS & SLIP RENDERING (PART B)
+       ========================================================================= */
+    function getFilteredSlipIndices() {
+      var search = (document.getElementById("inputSearchFilter").value || "").trim().toLowerCase();
+      var fromNum = parseInt(document.getElementById("inputPrintFrom").value, 10);
+      var toNum = parseInt(document.getElementById("inputPrintTo").value, 10);
+      var hasRange = (!isNaN(fromNum) && fromNum > 1) || (!isNaN(toNum) && toNum > 0);
+
+      var indices = [];
+      for (var i = 0; i < slipsData.length; i++) {
+        var slipNum = i + 1;
+        if (hasRange) {
+          if (!isNaN(fromNum) && fromNum > 0 && slipNum < fromNum) continue;
+          if (!isNaN(toNum) && toNum > 0 && slipNum > toNum) continue;
+        }
+        if (search) {
+          var hay = (slipsData[i].name + " " + (slipsData[i].fatherName || "") + " " + (slipsData[i].cls || "") + " " + slipsData[i].rollNo).toLowerCase();
+          if (hay.indexOf(search) === -1) continue;
+        }
+        indices.push(i);
+      }
+      return indices;
+    }
+
+    function onFilterChange() {
+      renderSlipsOnly();
+    }
+
+    function resetFilters() {
+      document.getElementById("inputSearchFilter").value = "";
+      document.getElementById("inputPrintFrom").value = "1";
+      document.getElementById("inputPrintTo").value = "0";
+      renderSlipsOnly();
+    }
+
+    function updateSummaryBar(visibleCount) {
+      try {
+        var perPage = appConfig.slipsPerPage === 1 ? 1 : 2;
+        var activeCount = typeof visibleCount === "number" ? visibleCount : slipsData.length;
+        var pages = Math.ceil(activeCount / perPage);
+        var statsEl = document.getElementById("summaryStats");
+        if (statsEl) {
+          statsEl.innerHTML = "<strong>Showing Slips:</strong> " + activeCount + "/" + slipsData.length + " | <strong>A4 Pages:</strong> " + pages;
+        }
+
+        var photosCount = 0;
+        var customNamesCount = 0;
+        for (var i = 0; i < slipsData.length; i++) {
+          if (slipsData[i].photo) photosCount++;
+          var defName = getDefaultStudentLabel(slipsData[i].rollNo, i);
+          if (slipsData[i].name && slipsData[i].name.trim() !== "" && slipsData[i].name.trim() !== defName) customNamesCount++;
+        }
+
+        var photoPill = document.getElementById("photosCounterPill");
+        if (photoPill) {
+          photoPill.textContent = photosCount + (photosCount === 1 ? " photo attached" : " photos attached");
+          photoPill.className = photosCount > 0 ? "counter-pill is-active" : "counter-pill";
+        }
+        var namesPill = document.getElementById("namesCounterPill");
+        if (namesPill) {
+          namesPill.textContent = customNamesCount + (customNamesCount === 1 ? " custom name" : " custom names");
+          namesPill.className = customNamesCount > 0 ? "counter-pill is-active" : "counter-pill";
+        }
+      } catch (e) {}
+    }
+
+    function populateStartSlipDropdowns() {
+      try {
+        var namesSel = document.getElementById("selectNamesStartSlip");
+        var photosSel = document.getElementById("selectPhotosStartSlip");
+        var prevN = namesSel ? parseInt(namesSel.value, 10) : 1;
+        var prevP = photosSel ? parseInt(photosSel.value, 10) : 1;
+        var html = "";
+        for (var i = 0; i < slipsData.length; i++) {
+          html += '<option value="' + (i + 1) + '">' + (i + 1) + " (" + escapeHtml(slipsData[i].rollNo) + ")</option>";
+        }
+        if (namesSel) {
+          namesSel.innerHTML = html;
+          namesSel.value = (!isNaN(prevN) && prevN >= 1 && prevN <= slipsData.length) ? String(prevN) : "1";
+        }
+        if (photosSel) {
+          photosSel.innerHTML = html;
+          photosSel.value = (!isNaN(prevP) && prevP >= 1 && prevP <= slipsData.length) ? String(prevP) : "1";
+        }
+      } catch (e) {}
+    }
+
+    function renderPhotoNameCards() {
+      var grid = document.getElementById("photoNameCardsGrid");
+      if (!grid) return;
+      var html = "";
+      for (var i = 0; i < slipsData.length; i++) {
+        var slip = slipsData[i];
+        var hasPhoto = Boolean(slip.photo);
+        var thumbHtml = hasPhoto
+          ? '<img src="' + slip.photo + '" alt="Slip #' + (i + 1) + '" />'
+          : '<span class="card-thumb-empty-label">No Photo</span><span class="card-thumb-add-tag">+ Photo</span>';
+        var fatherInputHtml = appConfig.showFatherName
+          ? '<input type="text" class="photo-card-father-input" id="cardFatherInput_' + i + '" value="' + escapeHtml(slip.fatherName || "") + '" placeholder="Father Name..." oninput="onPhotoCardFatherInput(' + i + ', this.value)" />'
+          : "";
+
+        html +=
+          '<div class="photo-name-card ' + (hasPhoto ? "has-photo" : "") + '" id="photoNameCard_' + i + '">' +
+            '<div class="card-thumb-box" title="Click to upload photo for #' + (i + 1) + '" onclick="openSinglePhotoPicker(' + i + ')">' + thumbHtml + "</div>" +
+            '<div class="card-meta-col">' +
+              '<div class="card-badge-line">' +
+                '<span class="card-slip-badge" id="cardBadge_' + i + '">#' + (i + 1) + " • " + escapeHtml(slip.rollNo) + "</span>" +
+                (hasPhoto ? '<span class="card-photo-status">● Photo OK</span>' : '<span style="font-size:10px;color:#64748b;">Empty</span>') +
+              "</div>" +
+              '<input type="text" class="photo-card-name-input" id="cardNameInput_' + i + '" value="' + escapeHtml(slip.name) + '" placeholder="Student Name..." oninput="onPhotoCardNameInput(' + i + ', this.value)" onkeydown="onPhotoCardKeyDown(event, ' + i + ')" />' +
+              fatherInputHtml +
+            "</div>" +
+          "</div>";
+      }
+      grid.innerHTML = html;
+    }
+
+    function syncTextareaFromSlipsData() {
+      try {
+        var box = document.getElementById("textareaBulkNames");
+        var startSel = document.getElementById("selectNamesStartSlip");
+        if (!box) return;
+        var startIdx = startSel ? Math.max(0, (parseInt(startSel.value, 10) || 1) - 1) : 0;
+        var lines = [];
+        for (var i = startIdx; i < slipsData.length; i++) lines.push(slipsData[i].name || "");
+        box.value = lines.join("\n");
+      } catch (e) {}
+    }
+
+    function onPhotoCardNameInput(slipIdx, val) {
+      if (!slipsData[slipIdx]) return;
+      slipsData[slipIdx].name = val;
+      var el = document.getElementById("slipNameInput_" + slipIdx);
+      if (el && el.value !== val) el.value = val;
+      updateSlipQrElement(slipIdx);
+      syncTextareaFromSlipsData();
+      updateSummaryBar(getFilteredSlipIndices().length);
+      scheduleAutoSave();
+    }
+
+    function onPhotoCardFatherInput(slipIdx, val) {
+      if (!slipsData[slipIdx]) return;
+      slipsData[slipIdx].fatherName = val;
+      var el = document.getElementById("slipFatherInput_" + slipIdx);
+      if (el && el.value !== val) el.value = val;
+      scheduleAutoSave();
+    }
+
+    function onPhotoCardKeyDown(e, slipIdx) {
+      if (!e) return;
+      if (e.key === "Enter" || e.key === "ArrowDown") {
+        e.preventDefault();
+        var next = document.getElementById("cardNameInput_" + (slipIdx + 1));
+        if (next) { next.focus(); next.select(); }
+      } else if (e.key === "ArrowUp") {
+        e.preventDefault();
+        var prev = document.getElementById("cardNameInput_" + (slipIdx - 1));
+        if (prev) { prev.focus(); prev.select(); }
+      }
+    }
+
+    function getSlipQrPayload(slip) {
+      return (appConfig.schoolHeading || "GHS BADWAN") + " | Roll:" + padSixDigits(slip.rollNo) + " | " + (slip.name || "") + " | " + (slip.group || "");
+    }
+
+    function updateSlipQrElement(slipIdx) {
+      if (!appConfig.showQrCode) return;
+      var card = document.getElementById("slipCard_" + slipIdx);
+      if (!card || !slipsData[slipIdx]) return;
+      var qrBox = card.querySelector(".slip-qr-box");
+      if (qrBox) qrBox.innerHTML = buildQrSvg(getSlipQrPayload(slipsData[slipIdx]));
+    }
+
+    function buildSlipHtml(slip, idx) {
+      var roll6 = padSixDigits(slip.rollNo);
+      var digits = roll6.split("");
+
+      var digitBoxesHtml = "";
+      for (var c = 0; c < 6; c++) {
+        digitBoxesHtml += '<div class="digit-cell-box" data-box-col="' + c + '">' + digits[c] + "</div>";
+      }
+
+      var omrHtml = "";
+      if (appConfig.showOmrMatrix) {
+        var omrRowsHtml = "";
+        for (var r = 0; r <= 9; r++) {
+          var rowCells = "";
+          for (var col = 0; col < 6; col++) {
+            var clsName = digits[col] === String(r) ? "omr-circle is-filled" : "omr-circle";
+            rowCells += '<button type="button" class="' + clsName + '" data-col="' + col + '" data-digit="' + r + '" onclick="onBubbleClick(' + idx + ',' + col + ',' + r + ')"><span>' + r + "</span></button>";
+          }
+          omrRowsHtml += '<div class="omr-row">' + rowCells + "</div>";
+        }
+        omrHtml = '<div class="omr-matrix-box">' + omrRowsHtml + "</div>";
+      }
+
+      var photoHtml = "";
+      if (appConfig.showPhotoBox) {
+        var photoInner = slip.photo
+          ? '<img src="' + slip.photo + '" alt="Photo" /><button type="button" class="remove-photo-btn no-print" onclick="removeSinglePhoto(event,' + idx + ')">&times;</button>'
+          : '<span class="photo-placeholder-text">PHOTO</span>';
+        photoHtml = '<div class="photo-frame' + (appConfig.bwPhotos ? " is-bw" : "") + '" title="Click to upload/replace photo" onclick="openSinglePhotoPicker(' + idx + ')">' + photoInner + "</div>";
+      }
+
+      var fatherLineHtml = appConfig.showFatherName
+        ? '<div class="info-line"><span class="info-label">' + escapeHtml(appConfig.labelFather) + '</span><input type="text" class="inline-edit-field" id="slipFatherInput_' + idx + '" value="' + escapeHtml(slip.fatherName || "") + '" placeholder="Father Name" oninput="onSlipFieldEdit(' + idx + ',\'fatherName\',this.value)" /></div>'
+        : "";
+
+      var classLineHtml = appConfig.showClassField
+        ? '<div class="info-line"><span class="info-label">' + escapeHtml(appConfig.labelClass) + '</span><input type="text" class="inline-edit-field" id="slipClassInput_' + idx + '" value="' + escapeHtml(slip.cls || "9th") + '" placeholder="Class / Sec" oninput="onSlipFieldEdit(' + idx + ',\'cls\',this.value)" /></div>'
+        : "";
+
+      var barcodeHtml = appConfig.showBarcode
+        ? '<div class="barcode-box">' + buildCode39Svg(roll6) + "</div>"
+        : "";
+
+      var logoHtml = (appConfig.showSchoolLogo && appConfig.schoolLogoData)
+        ? '<div class="slip-logo-box' + (appConfig.bwSchoolLogo ? " is-bw" : "") + '"><img src="' + appConfig.schoolLogoData + '" alt="Logo" /></div>'
+        : "";
+
+      var qrHtml = appConfig.showQrCode
+        ? '<div class="slip-qr-box" title="QR: ' + escapeHtml(getSlipQrPayload(slip)) + '">' + buildQrSvg(getSlipQrPayload(slip)) + "</div>"
+        : "";
+
+      var watermarkHtml = appConfig.showWatermark
+        ? '<div class="slip-watermark">' + escapeHtml(appConfig.watermarkText || appConfig.schoolHeading || "GHS BADWAN") + "</div>"
+        : "";
+
+      var datesheetHtml = "";
+      if (appConfig.showDatesheet) {
+        var trs = "";
+        for (var t = 0; t < datesheetRows.length; t++) {
+          var item = datesheetRows[t];
+          trs +=
+            "<tr>" +
+              "<td>" + escapeHtml(item.sno) + "</td>" +
+              '<td class="left-cell">' + escapeHtml(item.paper) + "</td>" +
+              "<td>" + escapeHtml(item.cls) + "</td>" +
+              "<td>" + escapeHtml(item.date) + "</td>" +
+              "<td>" + escapeHtml(item.day) + "</td>" +
+              "<td>" + escapeHtml(item.morning) + "</td>" +
+              "<td>" + escapeHtml(item.afternoon) + "</td>" +
+            "</tr>";
+        }
+        datesheetHtml =
+          '<div class="theory-section">' +
+            '<div class="theory-heading">' + escapeHtml(appConfig.theoryHeading) + "</div>" +
+            '<table class="theory-table' + (appConfig.plainBwTableHeader ? " is-bw-header" : "") + '">' +
+              "<thead><tr>" +
+                '<th style="width:6%;">S#</th><th style="width:34%;">Paper Name</th><th style="width:10%;">Class</th>' +
+                '<th style="width:14%;">Date</th><th style="width:13%;">Day</th><th style="width:13%;">Morning Time</th><th style="width:10%;">Afternoon</th>' +
+              "</tr></thead>" +
+              "<tbody>" + trs + "</tbody>" +
+            "</table>" +
+          "</div>";
+      }
+
+      var instructionsHtml = appConfig.showInstructions
+        ? '<div class="slip-instructions-box">' + escapeHtml(appConfig.instructionsText) + "</div>"
+        : "";
+
+      var bottomRowHtml = "";
+      if (appConfig.showSignatures || appConfig.showIssueDate) {
+        var issueHtml = appConfig.showIssueDate
+          ? '<div class="slip-issue-date-block"><strong>' + escapeHtml(appConfig.labelIssueDate) + "</strong> " + escapeHtml(appConfig.issueDateText) + "</div>"
+          : "<div></div>";
+
+        var signHtml = "";
+        if (appConfig.showSignatures) {
+          var signImg = appConfig.principalSignData ? '<img src="' + appConfig.principalSignData + '" alt="Sign" />' : "";
+          signHtml = '<div class="sign-block"><div class="sign-img-wrap">' + signImg + '</div><div class="sign-line">' + escapeHtml(appConfig.principalSignLabel) + "</div></div>";
+        }
+        bottomRowHtml = '<div class="slip-signatures-row">' + issueHtml + signHtml + "</div>";
+      }
+
+      return (
+        '<div class="slip-box' + (appConfig.showSlipBorder ? " has-border" : "") + '" id="slipCard_' + idx + '">' +
+          watermarkHtml +
+          '<div class="slip-content-layer">' +
+            '<div class="slip-header-wrap">' +
+              logoHtml +
+              '<div class="slip-title-block">' +
+                '<div class="slip-school">' + escapeHtml(appConfig.schoolHeading) + "</div>" +
+                '<div class="slip-doc-type">' + escapeHtml(appConfig.docType) + "</div>" +
+                '<div class="slip-exam-title">' + escapeHtml(appConfig.examTitle) + "</div>" +
+              "</div>" +
+              qrHtml +
+            "</div>" +
+
+            '<div class="slip-top-section">' +
+              '<div class="student-info-col">' +
+                '<div class="info-line"><span class="info-label">' + escapeHtml(appConfig.labelName) + '</span><input type="text" class="inline-edit-field" id="slipNameInput_' + idx + '" value="' + escapeHtml(slip.name) + '" oninput="onSlipFieldEdit(' + idx + ',\'name\',this.value)" /></div>' +
+                fatherLineHtml +
+                classLineHtml +
+                '<div class="info-line"><span class="info-label">' + escapeHtml(appConfig.labelGroup) + '</span><input type="text" class="inline-edit-field" id="slipGroupInput_' + idx + '" value="' + escapeHtml(slip.group) + '" oninput="onSlipFieldEdit(' + idx + ',\'group\',this.value)" /></div>' +
+                '<div class="info-line"><span class="info-label">' + escapeHtml(appConfig.labelCenter) + '</span><input type="text" class="inline-edit-field" id="slipCenterInput_' + idx + '" value="' + escapeHtml(slip.examCenter) + '" oninput="onSlipFieldEdit(' + idx + ',\'examCenter\',this.value)" /></div>' +
+                barcodeHtml +
+              "</div>" +
+
+              '<div class="omr-photo-col">' +
+                '<div class="roll-top-row">' +
+                  '<span class="roll-text-label">' + escapeHtml(appConfig.labelRoll) + "</span>" +
+                  '<input type="text" inputmode="numeric" maxlength="6" class="roll-rect-input" id="slipRollInput_' + idx + '" value="' + escapeHtml(roll6) + '" oninput="onRollTextInput(' + idx + ',this)" onblur="onRollTextBlur(' + idx + ',this)" />' +
+                  '<div class="six-digit-boxes">' + digitBoxesHtml + "</div>" +
+                "</div>" +
+                '<div class="photo-and-bubbles-row">' + photoHtml + omrHtml + "</div>" +
+              "</div>" +
+            "</div>" +
+
+            datesheetHtml +
+            instructionsHtml +
+            bottomRowHtml +
+          "</div>" +
+        "</div>"
+      );
+    }
+
+    function renderSlipsOnly() {
+      var container = document.getElementById("slipsContainer");
+      if (!container) return;
+
+      var indices = getFilteredSlipIndices();
+      var perPage = appConfig.slipsPerPage === 1 ? 1 : 2;
+      var totalPages = Math.ceil(indices.length / perPage);
+      var pagesHtml = "";
+
+      if (indices.length === 0) {
+        pagesHtml = '<div class="a4-page mode-one-slip" style="align-items:center;justify-content:center;color:#64748b;font-weight:bold;">No slips match your current Search or Print Range filter.</div>';
+      } else if (perPage === 1) {
+        for (var p1 = 0; p1 < indices.length; p1++) {
+          pagesHtml += '<div class="a4-page mode-one-slip">' + buildSlipHtml(slipsData[indices[p1]], indices[p1]) + "</div>";
+        }
+      } else {
+        for (var p2 = 0; p2 < totalPages; p2++) {
+          var iA = indices[p2 * 2];
+          var iB = p2 * 2 + 1 < indices.length ? indices[p2 * 2 + 1] : -1;
+          var topHtml = buildSlipHtml(slipsData[iA], iA);
+          var botHtml = iB !== -1 ? buildSlipHtml(slipsData[iB], iB) : '<div class="slip-box" style="height: 115mm;"></div>';
+          var dividerHtml = appConfig.showCutDivider
+            ? '<div class="cut-divider"><span class="cut-divider-label">✂ - - - - - - - - - -</span></div>'
+            : '<div style="height: 3mm;"></div>';
+
+          pagesHtml += '<div class="a4-page">' + topHtml + dividerHtml + botHtml + "</div>";
+        }
+      }
+
+      container.innerHTML = pagesHtml;
+      updateSummaryBar(indices.length);
+    }
+
+    function renderSlipsContainer() {
+      renderSlipsOnly();
+      renderPhotoNameCards();
+      populateStartSlipDropdowns();
+    }
+
+    function syncOmrVisualsOnly(slipIdx, rawVal) {
+      var slip = slipsData[slipIdx];
+      if (!slip) return;
+      var padded = padSixDigits(rawVal);
+      slip.rollNo = padded;
+      var digits = padded.split("");
+
+      var card = document.getElementById("slipCard_" + slipIdx);
+      if (card) {
+        var boxes = card.querySelectorAll(".digit-cell-box");
+        for (var b = 0; b < boxes.length; b++) boxes[b].textContent = digits[b] || "0";
+
+        var circles = card.querySelectorAll(".omr-circle");
+        for (var c = 0; c < circles.length; c++) {
+          var col = parseInt(circles[c].getAttribute("data-col"), 10);
+          var dig = circles[c].getAttribute("data-digit");
+          circles[c].className = digits[col] === dig ? "omr-circle is-filled" : "omr-circle";
+        }
+
+        if (appConfig.showBarcode) {
+          var bBox = card.querySelector(".barcode-box");
+          if (bBox) bBox.innerHTML = buildCode39Svg(padded);
+        }
+      }
+
+      updateSlipQrElement(slipIdx);
+      var badge = document.getElementById("cardBadge_" + slipIdx);
+      if (badge) badge.textContent = "#" + (slipIdx + 1) + " • " + padded;
+      scheduleAutoSave();
+    }
+
+    function onRollTextInput(slipIdx, inputEl) {
+      var clean = String(inputEl.value || "").replace(/[^0-9]/g, "").slice(0, 6);
+      if (inputEl.value !== clean) inputEl.value = clean;
+      syncOmrVisualsOnly(slipIdx, clean);
+    }
+
+    function onRollTextBlur(slipIdx, inputEl) {
+      var padded = padSixDigits(inputEl.value);
+      inputEl.value = padded;
+      syncOmrVisualsOnly(slipIdx, padded);
+      populateStartSlipDropdowns();
+    }
+
+    function onBubbleClick(slipIdx, colIdx, digitNum) {
+      var slip = slipsData[slipIdx];
+      if (!slip) return;
+      var arr = padSixDigits(slip.rollNo).split("");
+      arr[colIdx] = String(digitNum);
+      var nextRoll = arr.join("");
+      var rollInput = document.getElementById("slipRollInput_" + slipIdx);
+      if (rollInput) rollInput.value = nextRoll;
+      syncOmrVisualsOnly(slipIdx, nextRoll);
+      populateStartSlipDropdowns();
+    }
+
+    function onSlipFieldEdit(slipIdx, fieldName, newVal) {
+      if (!slipsData[slipIdx]) return;
+      slipsData[slipIdx][fieldName] = newVal;
+      if (fieldName === "name") {
+        var cardInput = document.getElementById("cardNameInput_" + slipIdx);
+        if (cardInput && cardInput.value !== newVal) cardInput.value = newVal;
+        syncTextareaFromSlipsData();
+        updateSummaryBar(getFilteredSlipIndices().length);
+      } else if (fieldName === "fatherName") {
+        var cardF = document.getElementById("cardFatherInput_" + slipIdx);
+        if (cardF && cardF.value !== newVal) cardF.value = newVal;
+      }
+      if (fieldName === "name" || fieldName === "group") updateSlipQrElement(slipIdx);
+      scheduleAutoSave();
+    }
+
+    function applyGroupCenterToAll() {
+      var cls = String(document.getElementById("inputDefaultClass").value || "9th").trim() || "9th";
+      var g = String(document.getElementById("inputDefaultGroup").value || "Science").trim() || "Science";
+      var c = String(document.getElementById("inputExamCenter").value || "GHS BADWAN").trim() || "GHS BADWAN";
+      for (var i = 0; i < slipsData.length; i++) {
+        slipsData[i].cls = cls;
+        slipsData[i].group = g;
+        slipsData[i].examCenter = c;
+      }
+      renderSlipsOnly();
+      scheduleAutoSave();
+      setStatus("Applied Class (" + cls + "), Group (" + g + ") & Exam Center (" + c + ") to all slips.", false);
+    }
+
+    function createBatch(startRollVal, countVal, classVal, groupVal, centerVal, batchLabel) {
+      var parsedStart = parseInt(String(startRollVal).replace(/[^0-9]/g, ""), 10);
+      var startNum = (!isNaN(parsedStart) && parsedStart >= 0) ? parsedStart : BASE_ROLL;
+      var safeCount = parseInt(countVal, 10);
+      if (isNaN(safeCount) || safeCount < 1) safeCount = 20;
+      if (safeCount > 200) safeCount = 200;
+
+      var cleanClass = String(classVal || "9th").trim() || "9th";
+      var cleanGroup = String(groupVal || "Science").trim() || "Science";
+      var cleanCenter = String(centerVal || "GHS BADWAN").trim() || "GHS BADWAN";
+
+      var nextSlips = [];
+      for (var i = 0; i < safeCount; i++) {
+        var rNum = startNum + i;
+        var rStr = padSixDigits(rNum);
+        var studentNum = (rNum >= BASE_ROLL && rNum <= BASE_ROLL + 199) ? (rNum - BASE_ROLL + 1) : (i + 1);
+        nextSlips.push({
+          rollNo: rStr,
+          name: "STUDENT " + studentNum,
+          fatherName: "",
+          cls: cleanClass,
+          group: cleanGroup,
+          examCenter: cleanCenter,
+          photo: null
+        });
+      }
+
+      slipsData = nextSlips;
+      document.getElementById("inputStartRoll").value = padSixDigits(startNum);
+      document.getElementById("inputTotalSlips").value = String(safeCount);
+      resetFilters();
+      renderSlipsContainer();
+
+      var bulkBox = document.getElementById("textareaBulkNames");
+      if (bulkBox && bulkBox.value.trim() !== "") applyBulkNamesFromTextarea(false);
+
+      scheduleAutoSave();
+      setStatus((batchLabel ? batchLabel + ": " : "") + safeCount + " slips generated (" + slipsData[0].rollNo + "–" + slipsData[slipsData.length - 1].rollNo + ").", false);
+    }
+
+    function generateFromInputs() {
+      createBatch(
+        document.getElementById("inputStartRoll").value,
+        document.getElementById("inputTotalSlips").value,
+        document.getElementById("inputDefaultClass").value,
+        document.getElementById("inputDefaultGroup").value,
+        document.getElementById("inputExamCenter").value,
+        "Batch"
+      );
+    }
+
+    function parseNamesList(rawText) {
+      var text = String(rawText || "");
+      if (!text.trim()) return [];
+      var lines = text.split(/\r?\n/);
+      var cleaned = [];
+      for (var i = 0; i < lines.length; i++) {
+        var t = lines[i].trim();
+        if (t) cleaned.push(t);
+      }
+      if (cleaned.length === 1 && cleaned[0].indexOf(",") !== -1) {
+        return cleaned[0].split(",").map(function (s) { return s.trim(); }).filter(Boolean);
+      }
+      return cleaned;
+    }
+
+    function applyBulkNamesFromTextarea(notify) {
+      var box = document.getElementById("textareaBulkNames");
+      var startSel = document.getElementById("selectNamesStartSlip");
+      var names = parseNamesList(box ? box.value : "");
+      var startIdx = startSel ? Math.max(0, (parseInt(startSel.value, 10) || 1) - 1) : 0;
+
+      if (names.length === 0) {
+        if (notify) setStatus("Bulk names box is empty.", true);
+        return;
+      }
+
+      var applied = 0;
+      for (var i = 0; i < names.length; i++) {
+        var target = startIdx + i;
+        if (target >= slipsData.length) break;
+        slipsData[target].name = names[i];
+        var sEl = document.getElementById("slipNameInput_" + target);
+        if (sEl) sEl.value = names[i];
+        var cEl = document.getElementById("cardNameInput_" + target);
+        if (cEl) cEl.value = names[i];
+        updateSlipQrElement(target);
+        applied++;
+      }
+      updateSummaryBar(getFilteredSlipIndices().length);
+      scheduleAutoSave();
+      if (notify) setStatus("Applied " + applied + " student name(s).", false);
+    }
+
+    function clearAllNames() {
+      if (!confirm("Clear all student names and restore default STUDENT labels?")) return;
+      document.getElementById("textareaBulkNames").value = "";
+      for (var i = 0; i < slipsData.length; i++) {
+        slipsData[i].name = getDefaultStudentLabel(slipsData[i].rollNo, i);
+        slipsData[i].fatherName = "";
+      }
+      renderSlipsContainer();
+      scheduleAutoSave();
+      setStatus("Cleared custom names.", false);
+    }
+
+    function parseDelimitedRows(rawText) {
+      var lines = String(rawText || "").split(/\r?\n/).filter(function (l) { return l.trim() !== ""; });
+      if (lines.length === 0) return;
+
+      var updated = 0;
+      var matchedByRoll = 0;
+      for (var i = 0; i < lines.length; i++) {
+        var cols = lines[i].indexOf("\t") !== -1 ? lines[i].split("\t") : lines[i].split(",");
+        cols = cols.map(function (c) { return c.replace(/^"|"$/g, "").trim(); });
+        if (cols.length === 0) continue;
+        if (i === 0 && /roll/i.test(cols[0]) && /name/i.test(cols[1] || "")) continue;
+
+        var firstDigits = cols[0].replace(/[^0-9]/g, "");
+        var hasRollCol = cols.length >= 2 && firstDigits.length >= 4 && firstDigits.length <= 6;
+
+        if (hasRollCol) {
+          var r6 = padSixDigits(firstDigits);
+          var targetIdx = -1;
+          for (var s = 0; s < slipsData.length; s++) {
+            if (slipsData[s].rollNo === r6) { targetIdx = s; break; }
+          }
+          if (targetIdx === -1 && updated < slipsData.length) {
+            targetIdx = updated;
+            slipsData[targetIdx].rollNo = r6;
+          }
+          if (targetIdx !== -1) {
+            if (cols[1]) slipsData[targetIdx].name = cols[1];
+            if (cols[2] !== undefined) slipsData[targetIdx].fatherName = cols[2];
+            if (cols[3]) slipsData[targetIdx].cls = cols[3];
+            if (cols[4]) slipsData[targetIdx].group = cols[4];
+            if (cols[5]) slipsData[targetIdx].examCenter = cols[5];
+            matchedByRoll++;
+            updated++;
+          }
+        } else if (updated < slipsData.length) {
+          if (cols[0]) slipsData[updated].name = cols[0];
+          if (cols[1] !== undefined) slipsData[updated].fatherName = cols[1];
+          if (cols[2]) slipsData[updated].cls = cols[2];
+          if (cols[3]) slipsData[updated].group = cols[3];
+          updated++;
+        }
+      }
+
+      renderSlipsContainer();
+      syncTextareaFromSlipsData();
+      scheduleAutoSave();
+      setStatus("Imported " + updated + " student record(s)" + (matchedByRoll ? " (Roll No matched)." : "."), false);
+    }
+
+    function applyExcelPaste() {
+      var val = document.getElementById("textareaExcelPaste").value;
+      if (!val.trim()) { setStatus("Paste Excel or CSV rows first.", true); return; }
+      parseDelimitedRows(val);
+    }
+
+    function handleCsvFileUpload(inputEl) {
+      if (!inputEl.files || !inputEl.files[0]) return;
+      var reader = new FileReader();
+      reader.onload = function () {
+        document.getElementById("textareaExcelPaste").value = reader.result || "";
+        parseDelimitedRows(reader.result || "");
+        inputEl.value = "";
+      };
+      reader.readAsText(inputEl.files[0]);
+    }
+
+    function exportCsvFile() {
+      var rows = ["RollNo,Name,FatherName,Class,Group,ExamCenter"];
+      for (var i = 0; i < slipsData.length; i++) {
+        var s = slipsData[i];
+        rows.push([
+          '"' + String(s.rollNo || "").replace(/"/g, '""') + '"',
+          '"' + String(s.name || "").replace(/"/g, '""') + '"',
+          '"' + String(s.fatherName || "").replace(/"/g, '""') + '"',
+          '"' + String(s.cls || "9th").replace(/"/g, '""') + '"',
+          '"' + String(s.group || "").replace(/"/g, '""') + '"',
+          '"' + String(s.examCenter || "").replace(/"/g, '""') + '"'
+        ].join(","));
+      }
+      var blob = new Blob(["\uFEFF" + rows.join("\r\n")], { type: "text/csv;charset=utf-8;" });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement("a");
+      a.href = url;
+      a.download = "GHS_BADWAN_Students.csv";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(function () { try { URL.revokeObjectURL(url); } catch (e) {} }, 1200);
+      setStatus("Exported " + slipsData.length + " students to CSV.", false);
+    }
+
+    function isImageFileObj(file) {
+      if (!file) return false;
+      if (file.type && file.type.indexOf("image/") === 0) return true;
+      return /\.(jpe?g|png|gif|webp|bmp|svg|jfif)$/i.test(file.name || "");
+    }
+
+    function readAndOptimizeImage(file, maxW, maxH, shouldCompress, callback) {
+      var doneCalled = false;
+      function finish(err, res) {
+        if (doneCalled) return;
+        doneCalled = true;
+        callback(err, res);
+      }
+
+      try {
+        var reader = new FileReader();
+        reader.onload = function () {
+          var rawUrl = reader.result;
+          if (!shouldCompress) { finish(null, rawUrl); return; }
+          var img = new Image();
+          img.onload = function () {
+            try {
+              var ratio = Math.min(maxW / img.width, maxH / img.height, 1);
+              var targetW = Math.max(1, Math.round(img.width * ratio));
+              var targetH = Math.max(1, Math.round(img.height * ratio));
+              var canvas = document.createElement("canvas");
+              canvas.width = targetW;
+              canvas.height = targetH;
+              var ctx = canvas.getContext("2d");
+              ctx.fillStyle = "#ffffff";
+              ctx.fillRect(0, 0, targetW, targetH);
+              ctx.drawImage(img, 0, 0, targetW, targetH);
+              finish(null, canvas.toDataURL("image/jpeg", 0.80));
+            } catch (err) { finish(null, rawUrl); }
+          };
+          img.onerror = function () { finish(null, rawUrl); };
+          img.src = rawUrl;
+        };
+        reader.onerror = function () { finish(new Error("Read failed"), null); };
+        reader.readAsDataURL(file);
+      } catch (e) {
+        finish(e, null);
+      }
+    }
+
+    function naturalFilenameCompare(a, b) {
+      var nameA = a.name || "", nameB = b.name || "";
+      try {
+        if (typeof Intl !== "undefined" && Intl.Collator) {
+          return new Intl.Collator(undefined, { numeric: true, sensitivity: "base" }).compare(nameA, nameB);
+        }
+      } catch (e) {}
+      return nameA.localeCompare(nameB);
+    }
+
+    function resetBulkPhotoInput() {
+      try {
+        var inputEl = document.getElementById("inputBulkPhotos");
+        if (inputEl) inputEl.value = "";
+      } catch (e) {}
+    }
+
+    function assignImagesSequentially(imageFiles, emptyOnly) {
+      var startSel = document.getElementById("selectPhotosStartSlip");
+      var parsedStart = startSel ? parseInt(startSel.value, 10) : 1;
+      var startIdx = (!isNaN(parsedStart) && parsedStart >= 1 && parsedStart <= slipsData.length) ? (parsedStart - 1) : 0;
+
+      var targetIndices = [];
+      for (var k = startIdx; k < slipsData.length; k++) {
+        if (!emptyOnly || !slipsData[k].photo) targetIndices.push(k);
+      }
+
+      if (targetIndices.length === 0 && emptyOnly) {
+        if (confirm("Tamam slips mein pehle se photos maujood hain. Kya aap purani photos ki jagah nayi photos upload karna chahte hain?")) {
+          var emptyChk = document.getElementById("chkEmptyPhotosOnly");
+          if (emptyChk) emptyChk.checked = false;
+          targetIndices = [];
+          for (var k2 = startIdx; k2 < slipsData.length; k2++) targetIndices.push(k2);
+        }
+      }
+
+      if (targetIndices.length === 0) {
+        resetBulkPhotoInput();
+        setStatus("No slips available from Slip #" + (startIdx + 1) + ".", true);
+        return;
+      }
+
+      var assignCount = Math.min(imageFiles.length, targetIndices.length);
+      var loadedCount = 0;
+      var successCount = 0;
+
+      setStatus("Uploading " + assignCount + " photo(s)...", false);
+
+      for (var j = 0; j < assignCount; j++) {
+        (function (fileObj, targetSlipIdx) {
+          readAndOptimizeImage(fileObj, 220, 275, appConfig.compressPhotos, function (err, dataUrl) {
+            if (!err && dataUrl && slipsData[targetSlipIdx]) {
+              slipsData[targetSlipIdx].photo = dataUrl;
+              successCount++;
+            }
+            loadedCount++;
+            if (loadedCount === assignCount) {
+              resetBulkPhotoInput();
+              renderSlipsContainer();
+              scheduleAutoSave();
+              setStatus("Assigned " + successCount + " photo(s) starting at Slip #" + (startIdx + 1) + (appConfig.compressPhotos ? " (Compressed)." : "."), false);
+            }
+          });
+        })(imageFiles[j], targetIndices[j]);
+      }
+    }
+
+    function handleBulkPhotoFiles(fileList) {
+      if (!fileList || fileList.length === 0) return;
+
+      var imageFiles = [];
+      for (var i = 0; i < fileList.length; i++) {
+        if (isImageFileObj(fileList[i])) imageFiles.push(fileList[i]);
+      }
+
+      if (imageFiles.length === 0) {
+        resetBulkPhotoInput();
+        setStatus("No valid image files selected.", true);
+        return;
+      }
+
+      imageFiles.sort(naturalFilenameCompare);
+      var emptyChk = document.getElementById("chkEmptyPhotosOnly");
+      var emptyOnly = emptyChk ? !!emptyChk.checked : false;
+
+      if (appConfig.matchPhotoByRoll) {
+        var matchedTasks = [], unmatched = 0;
+        for (var f = 0; f < imageFiles.length; f++) {
+          var base = imageFiles[f].name.replace(/\.[^.]+$/, "");
+          var digitsOnly = base.replace(/[^0-9]/g, "");
+          var foundIdx = -1;
+          if (digitsOnly.length >= 4) {
+            var r6 = padSixDigits(digitsOnly.slice(-6));
+            for (var s = 0; s < slipsData.length; s++) {
+              if (slipsData[s].rollNo === r6 && (!emptyOnly || !slipsData[s].photo)) { foundIdx = s; break; }
+            }
+          }
+          if (foundIdx !== -1) matchedTasks.push({ file: imageFiles[f], idx: foundIdx });
+          else unmatched++;
+        }
+
+        if (matchedTasks.length === 0) {
+          if (confirm("'Match Photo by Roll No Name' ON hai aur kisi file ka naam Roll No se match nahi hua.\n\nKya aap sab " + imageFiles.length + " photos ko tarteeb se (Slip #1 se) upload karna chahte hain?")) {
+            appConfig.matchPhotoByRoll = false;
+            var chkMatch = document.getElementById("chkMatchPhotoByRoll");
+            if (chkMatch) chkMatch.checked = false;
+            scheduleAutoSave();
+            assignImagesSequentially(imageFiles, emptyOnly);
+          } else {
+            resetBulkPhotoInput();
+            setStatus("No filenames matched active Roll Numbers (e.g., 205501.jpg).", true);
+          }
+          return;
+        }
+
+        var doneA = 0, okA = 0;
+        for (var m = 0; m < matchedTasks.length; m++) {
+          (function (task) {
+            readAndOptimizeImage(task.file, 220, 275, appConfig.compressPhotos, function (err, url) {
+              if (!err && url && slipsData[task.idx]) {
+                slipsData[task.idx].photo = url;
+                okA++;
+              }
+              doneA++;
+              if (doneA === matchedTasks.length) {
+                resetBulkPhotoInput();
+                renderSlipsContainer();
+                scheduleAutoSave();
+                setStatus("Roll-No Matched " + okA + " photo(s)" + (unmatched ? " (" + unmatched + " unmatched skipped)." : "."), false);
+              }
+            });
+          })(matchedTasks[m]);
+        }
+        return;
+      }
+
+      assignImagesSequentially(imageFiles, emptyOnly);
+    }
+
+    function openSinglePhotoPicker(slipIdx) {
+      activeSingleSlipIndex = slipIdx;
+      var el = document.getElementById("inputSinglePhoto");
+      if (el) { el.value = ""; el.click(); }
+    }
+
+    function handleSinglePhotoFile(fileList) {
+      var el = document.getElementById("inputSinglePhoto");
+      var idx = activeSingleSlipIndex;
+      if (!fileList || fileList.length === 0 || idx < 0 || idx >= slipsData.length) return;
+      var file = fileList[0];
+      if (!isImageFileObj(file)) { if (el) el.value = ""; return; }
+
+      readAndOptimizeImage(file, 220, 275, appConfig.compressPhotos, function (err, dataUrl) {
+        if (el) el.value = "";
+        if (!err && dataUrl) {
+          slipsData[idx].photo = dataUrl;
+          renderSlipsContainer();
+          scheduleAutoSave();
+          setStatus("Photo updated for Slip #" + (idx + 1) + " (" + slipsData[idx].rollNo + ").", false);
+        }
+      });
+    }
+
+    function removeSinglePhoto(e, slipIdx) {
+      if (e && e.stopPropagation) e.stopPropagation();
+      if (slipsData[slipIdx]) {
+        slipsData[slipIdx].photo = null;
+        renderSlipsContainer();
+        scheduleAutoSave();
+        setStatus("Photo removed from Slip #" + (slipIdx + 1) + ".", false);
+      }
+    }
+
+    function clearAllPhotos() {
+      if (!confirm("Remove all attached student photos?")) return;
+      for (var i = 0; i < slipsData.length; i++) slipsData[i].photo = null;
+      renderSlipsContainer();
+      scheduleAutoSave();
+      setStatus("All photos cleared.", false);
+    }
+
+    function handleAssetUpload(assetKey, inputEl) {
+      if (!inputEl.files || !inputEl.files[0]) return;
+      var file = inputEl.files[0];
+      var reader = new FileReader();
+      reader.onload = function () {
+        inputEl.value = "";
+        appConfig[assetKey] = reader.result;
+        if (assetKey === "schoolLogoData") {
+          appConfig.showSchoolLogo = true;
+          document.getElementById("chkShowSchoolLogo").checked = true;
+        } else if (assetKey === "principalSignData") {
+          appConfig.showSignatures = true;
+          document.getElementById("chkShowSignatures").checked = true;
+        }
+        renderSlipsOnly();
+        scheduleAutoSave();
+        setStatus("Uploaded and enabled on slips.", false);
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function clearAsset(assetKey) {
+      appConfig[assetKey] = null;
+      renderSlipsOnly();
+      scheduleAutoSave();
+      setStatus("Removed uploaded image.", false);
+    }
+
+    function openPrintFallbackModal() {
+      var m = document.getElementById("printFallbackModal");
+      if (m) m.className = "preview-modal-backdrop no-print is-open";
+    }
+
+    function closePrintFallbackModal(e) {
+      if (e && e.target && e.target.id !== "printFallbackModal") return;
+      var m = document.getElementById("printFallbackModal");
+      if (m) m.className = "preview-modal-backdrop no-print";
+    }
+
+    function retryDirectPrint() {
+      closePrintFallbackModal();
+      try { window.print(); } catch (e) {}
+    }
+
+    function handlePrintClick() {
+      var isSandboxed = false;
+      try { isSandboxed = (window.self !== window.top); } catch (e) { isSandboxed = true; }
+      try {
+        window.print();
+        if (isSandboxed) {
+          setStatus("Print triggered. If preview blocks print, download HTML & open in Chrome/Edge.", true);
+          openPrintFallbackModal();
+        } else {
+          setStatus("Print dialog opened — Select 'Save as PDF' (Paper: A4, Background Graphics: ON).", false);
+        }
+      } catch (err) {
+        openPrintFallbackModal();
+      }
+    }
+
+    function handleDownloadHtml() {
+      try {
+        var stateScript = document.getElementById("appStateScript");
+        if (stateScript) stateScript.textContent = JSON.stringify(buildFullStateObject());
+
+        var fullDocHtml = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
+        var blob = new Blob([fullDocHtml], { type: "text/html;charset=utf-8" });
+        var url = URL.createObjectURL(blob);
+        var link = document.createElement("a");
+        link.href = url;
+        link.download = "GHS_BADWAN_Roll_No_Slips_Pro.html";
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        setTimeout(function () { try { URL.revokeObjectURL(url); } catch (e) {} }, 1500);
+        closePrintFallbackModal();
+        setStatus("Saved 'GHS_BADWAN_Roll_No_Slips_Pro.html' with all slips, photos, logo & settings.", false);
+      } catch (err) {
+        setStatus("Download restricted. Press Ctrl+S to save page.", true);
+      }
+    }
+
+    function applySavedObject(saved) {
+      if (!saved || !saved.slipsData || !saved.slipsData.length) return false;
+      var normalized = [];
+      for (var i = 0; i < saved.slipsData.length; i++) {
+        var s = saved.slipsData[i] || {};
+        normalized.push({
+          rollNo: padSixDigits(s.rollNo || (BASE_ROLL + i)),
+          name: s.name !== undefined ? String(s.name) : getDefaultStudentLabel(s.rollNo, i),
+          fatherName: s.fatherName ? String(s.fatherName) : "",
+          cls: s.cls ? String(s.cls) : "9th",
+          group: s.group ? String(s.group) : "Science",
+          examCenter: s.examCenter ? String(s.examCenter) : "GHS BADWAN",
+          photo: s.photo || null
+        });
+      }
+      slipsData = normalized;
+
+      if (saved.appConfig) {
+        for (var k in DEFAULT_CONFIG) {
+          if (saved.appConfig.hasOwnProperty(k)) appConfig[k] = saved.appConfig[k];
+        }
+      }
+      if (saved.datesheetRows && saved.datesheetRows.length > 0) datesheetRows = saved.datesheetRows;
+      if (saved.startRoll) document.getElementById("inputStartRoll").value = saved.startRoll;
+      if (saved.totalSlips) document.getElementById("inputTotalSlips").value = saved.totalSlips;
+      if (saved.defaultClass) document.getElementById("inputDefaultClass").value = saved.defaultClass;
+      if (saved.defaultGroup) document.getElementById("inputDefaultGroup").value = saved.defaultGroup;
+      if (saved.examCenter) document.getElementById("inputExamCenter").value = saved.examCenter;
+      if (saved.bulkNames !== undefined) document.getElementById("textareaBulkNames").value = saved.bulkNames;
+      return true;
+    }
+
+    function initGenerator() {
+      var restored = false;
+      try {
+        var stateScript = document.getElementById("appStateScript");
+        if (stateScript && stateScript.textContent && stateScript.textContent.trim() !== "null") {
+          restored = applySavedObject(JSON.parse(stateScript.textContent));
+        }
+      } catch (e) { restored = false; }
+
+      if (!restored) {
+        try {
+          if (typeof localStorage !== "undefined") {
+            var lsRaw = localStorage.getItem(LOCAL_STORAGE_KEY);
+            if (lsRaw) restored = applySavedObject(JSON.parse(lsRaw));
+          }
+        } catch (e2) { restored = false; }
+      }
+
+      syncControlsFromConfig();
+      renderDatesheetEditor();
+
+      if (restored) {
+        renderSlipsContainer();
+        setStatus("Loaded saved data (" + slipsData.length + " slips).", false);
+      } else {
+        createBatch(205501, 20, "9th", "Science", "GHS BADWAN", "Part 1");
+      }
+    }
+
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", initGenerator);
+    } else {
+      initGenerator();
+    }
+  </script>
+</body>
+</html>
